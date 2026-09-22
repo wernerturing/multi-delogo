@@ -63,6 +63,8 @@ void RegularScriptGenerator::generate_ffmpeg_script(std::ostream& out) const
     return;
   }
 
+  out.imbue(std::locale::classic());
+
   int n_segments = generate_filter_segments(out);
   generate_final_concat(out, n_segments);
 }
@@ -154,6 +156,7 @@ std::string RegularScriptGenerator::generate_trim(int start_frame, maybe_int nex
 std::string RegularScriptGenerator::generate_atrim(int start_frame, maybe_int next_start_frame) const
 {
   std::stringstream out;
+  out.imbue(std::locale::classic());
   out << std::fixed << std::setprecision(3);
   double start_time = start_frame/fps_;
   if (next_start_frame) {
