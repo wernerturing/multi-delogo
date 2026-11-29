@@ -39,6 +39,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                 <property name="action-name">app.new</property>
                 <property name="has-frame">0</property>
                 <property name="icon-name">document-new</property>
+                <property name="tooltip-text" translatable="yes">Create a new project</property>
               </object>
             </child>
             <child>
@@ -46,6 +47,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                 <property name="action-name">app.open</property>
                 <property name="has-frame">0</property>
                 <property name="icon-name">document-open</property>
+                <property name="tooltip-text" translatable="yes">Open an existing project</property>
               </object>
             </child>
             <child>
@@ -53,6 +55,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                 <property name="action-name">win.save</property>
                 <property name="has-frame">0</property>
                 <property name="icon-name">document-save</property>
+                <property name="tooltip-text" translatable="yes">Save current project</property>
               </object>
             </child>
             <child>
@@ -63,6 +66,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                 <property name="action-name">win.undo</property>
                 <property name="has-frame">0</property>
                 <property name="icon-name">edit-undo</property>
+                <property name="label" translatable="yes">Undo</property>
               </object>
             </child>
             <child>
@@ -70,6 +74,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                 <property name="action-name">win.redo</property>
                 <property name="has-frame">0</property>
                 <property name="icon-name">edit-redo</property>
+                <property name="label" translatable="yes">Redo</property>
               </object>
             </child>
             <child>
@@ -79,9 +84,10 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
               <object class="GtkToggleButton" id="chk_scroll_filter">
                 <property name="active">1</property>
                 <property name="has-frame">0</property>
-                <property name="label">_Scroll to filter</property>
+                <property name="label" translatable="yes">_Scroll to filter</property>
                 <property name="margin-start">2</property>
                 <property name="use-underline">1</property>
+                <property name="tooltip-text" translatable="yes">Check to make the rectangle where the filter is applied to be displayed (scrolling the frame image if necessary) when moving between filters</property>
               </object>
             </child>
             <child>
@@ -93,7 +99,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                     <property name="spacing">4</property>
                     <child>
                       <object class="GtkLabel">
-                        <property name="label">_Previous frame</property>
+                        <property name="label" translatable="yes">_Previous frame</property>
                         <property name="mnemonic-widget">btn_prev_frame</property>
                         <property name="use-underline">1</property>
                       </object>
@@ -115,6 +121,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                 <property name="action-name">win.find-logos</property>
                 <property name="has-frame">0</property>
                 <property name="icon-name">edit-find</property>
+                <property name="tooltip-text" translatable="yes">Try to automatically find logos in the video</property>
               </object>
             </child>
             <child>
@@ -123,6 +130,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                 <property name="has-frame">0</property>
                 <property name="label">_Encode</property>
                 <property name="use-underline">1</property>
+                <property name="tooltip-text" translatable="yes">Encode current project to a video with the filters applied</property>
               </object>
             </child>
             <style>
@@ -166,6 +174,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                         <property name="focusable">1</property>
                         <property name="icon-name">go-previous</property>
                         <property name="receives-default">1</property>
+                        <property name="tooltip-text" translatable="yes">Jump to previous filter (c)</property>
                         <layout>
                           <property name="column">0</property>
                           <property name="row">0</property>
@@ -177,6 +186,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                         <property name="focusable">1</property>
                         <property name="icon-name">list-remove</property>
                         <property name="receives-default">1</property>
+                        <property name="tooltip-text" translatable="yes">Remove the selected filter</property>
                         <layout>
                           <property name="column">1</property>
                           <property name="row">0</property>
@@ -188,6 +198,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                         <property name="focusable">1</property>
                         <property name="icon-name">go-next</property>
                         <property name="receives-default">1</property>
+                        <property name="tooltip-text" translatable="yes">Jump to next filter (v)</property>
                         <layout>
                           <property name="column">2</property>
                           <property name="row">0</property>
@@ -504,17 +515,17 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
     <section id="mnu_prev_frame_section">
       <item>
         <attribute name="action">win.set-prev-frame</attribute>
-        <attribute name="label">_Don't display</attribute>
+        <attribute name="label" translatable="yes">_Don't display</attribute>
         <attribute name="target">NO</attribute>
       </item>
       <item>
         <attribute name="action">win.set-prev-frame</attribute>
-        <attribute name="label">_Fit to window</attribute>
+        <attribute name="label" translatable="yes">_Fit to window</attribute>
         <attribute name="target">FIT</attribute>
       </item>
       <item>
         <attribute name="action">win.set-prev-frame</attribute>
-        <attribute name="label">_Same view</attribute>
+        <attribute name="label" translatable="yes">_Same view</attribute>
         <attribute name="target">SAME</attribute>
       </item>
     </section>

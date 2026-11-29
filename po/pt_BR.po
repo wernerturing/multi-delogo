@@ -22,8 +22,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: multi-delogo\n"
 "Report-Msgid-Bugs-To: werner.turing@protonmail.com\n"
-"POT-Creation-Date: 2026-11-29 10:55-0300\n"
-"PO-Revision-Date: 2026-11-29 11:00-0300\n"
+"POT-Creation-Date: 2026-11-29 11:21-0300\n"
+"PO-Revision-Date: 2026-11-29 11:22-0300\n"
 "Last-Translator: Werner Turing <werner.turing@protonmail.com>\n"
 "Language-Team: Werner Turing <werner.turing@protonmail.com>\n"
 "Language: pt_BR\n"
@@ -149,6 +149,10 @@ msgstr "Converter vídeo"
 #: src/gui/EncodeWindow.ui:62
 msgid "_Output file:"
 msgstr "_Arquivo de destino:"
+
+#: src/gui/EncodeWindow.ui:88
+msgid "_Select"
+msgstr "_Selecionar"
 
 #: src/gui/EncodeWindow.ui:105
 msgid "Video format:"
@@ -446,72 +450,144 @@ msgstr ""
 "Não é possível fazer a conversão enquanto há filtros 'review'. Por favor "
 "altere-os para um outro filtro (como 'none'), ou remova-os."
 
-#: src/gui/MovieWindow.ui:200
+#: src/gui/MovieWindow.ui:42
+msgid "Create a new project"
+msgstr "Criar um novo projeto"
+
+#: src/gui/MovieWindow.ui:50
+msgid "Open an existing project"
+msgstr "Abrir um projeto existente"
+
+#: src/gui/MovieWindow.ui:58
+msgid "Save current project"
+msgstr "Salvar projeto atual"
+
+#: src/gui/MovieWindow.ui:69
+msgid "Undo"
+msgstr "Desfazer"
+
+#: src/gui/MovieWindow.ui:77
+msgid "Redo"
+msgstr "Refazer"
+
+#: src/gui/MovieWindow.ui:87
+msgid "_Scroll to filter"
+msgstr "_Rolar para filtro"
+
+#: src/gui/MovieWindow.ui:90
+msgid ""
+"Check to make the rectangle where the filter is applied to be displayed "
+"(scrolling the frame image if necessary) when moving between filters"
+msgstr ""
+"Marque para fazer com que o retângulo onde o filtro é aplicado seja exibido "
+"(rolando a imagem do quadro se necessário) ao mover entre filtros"
+
+#: src/gui/MovieWindow.ui:102
+msgid "_Previous frame"
+msgstr "_Quadro anterior"
+
+#: src/gui/MovieWindow.ui:124
+msgid "Try to automatically find logos in the video"
+msgstr "Tentar procurar logos automaticamente no vídeo"
+
+#: src/gui/MovieWindow.ui:133
+msgid "Encode current project to a video with the filters applied"
+msgstr "Converter o projeto atual para um vídeo com os filtros aplicados"
+
+#: src/gui/MovieWindow.ui:177
+msgid "Jump to previous filter (c)"
+msgstr "Ir para o filtro anterior (c)"
+
+#: src/gui/MovieWindow.ui:189
+msgid "Remove the selected filter"
+msgstr "Remover o filtro selecionado"
+
+#: src/gui/MovieWindow.ui:201
+msgid "Jump to next filter (v)"
+msgstr "Ir para o próximo filtro (v)"
+
+#: src/gui/MovieWindow.ui:211
 msgid "_Shift starting frames..."
 msgstr "Alterar quadros _iniciais..."
 
-#: src/gui/MovieWindow.ui:218
+#: src/gui/MovieWindow.ui:229
 msgid "Filter:"
 msgstr "Filtro:"
 
-#: src/gui/MovieWindow.ui:336
+#: src/gui/MovieWindow.ui:347
 msgid "Previous frame:"
 msgstr "Quadro anterior:"
 
-#: src/gui/MovieWindow.ui:357
+#: src/gui/MovieWindow.ui:368
 msgid "Jump back 10x number of frames specified in \"jump size\" (q)"
-msgstr "Saltar para frente 10x o número de quadros especificado em \"tamanho do salto\" (q)"
+msgstr ""
+"Saltar para frente 10x o número de quadros especificado em \"tamanho do "
+"salto\" (q)"
 
-#: src/gui/MovieWindow.ui:365
+#: src/gui/MovieWindow.ui:376
 msgid "Jump back the number of frames specified in \"jump size\" (a)"
 msgstr ""
 "Saltar para frente o número de quadros especificado em \"tamanho do salto\" "
 "(a)"
 
-#: src/gui/MovieWindow.ui:373
+#: src/gui/MovieWindow.ui:384
 msgid "Move back one frame (s)"
 msgstr "Voltar um quadro (s)"
 
-#: src/gui/MovieWindow.ui:381
+#: src/gui/MovieWindow.ui:392
 msgid "Current frame number"
 msgstr "Número do quadro atual"
 
-#: src/gui/MovieWindow.ui:395
+#: src/gui/MovieWindow.ui:406
 msgid "Move forward one frame (d)"
 msgstr "Avançar um quadro (d)"
 
-#: src/gui/MovieWindow.ui:403
+#: src/gui/MovieWindow.ui:414
 msgid "Jump forward the number of frames specified in \"jump size\" (f)"
 msgstr ""
 "Saltar para trás o número de quadros especificado em \"tamanho do salto\" (f)"
 
-#: src/gui/MovieWindow.ui:411
+#: src/gui/MovieWindow.ui:422
 msgid "Jump forward 10x the number of frames specified in \"jump size\" (r)"
-msgstr "Saltar para trás 10x o número de quadros especificado em \"tamanho do salto\" (r)"
+msgstr ""
+"Saltar para trás 10x o número de quadros especificado em \"tamanho do "
+"salto\" (r)"
 
-#: src/gui/MovieWindow.ui:416
+#: src/gui/MovieWindow.ui:427
 msgid "_Jump size:"
 msgstr "_Tamanho do salto:"
 
-#: src/gui/MovieWindow.ui:427
+#: src/gui/MovieWindow.ui:438
 msgid "Number of frames to jump when using << and >> buttons"
 msgstr "Número de quadros a saltar quando os botões << e >> são utilizados"
 
-#: src/gui/MovieWindow.ui:458
+#: src/gui/MovieWindow.ui:469
 msgid "Fit the image to the window"
 msgstr "Ajustar tamanho da imagem ao da janela"
 
-#: src/gui/MovieWindow.ui:466
+#: src/gui/MovieWindow.ui:477
 msgid "Make image smaller"
 msgstr "Diminuir tamanho da imagem"
 
-#: src/gui/MovieWindow.ui:480
+#: src/gui/MovieWindow.ui:491
 msgid "Make image larger"
 msgstr "Aumentar tamanho da imagem"
 
-#: src/gui/MovieWindow.ui:489
+#: src/gui/MovieWindow.ui:500
 msgid "Zoom to original size"
 msgstr "Exibir a imagem no tamanho original"
+
+#: src/gui/MovieWindow.ui:518
+msgid "_Don't display"
+msgstr "_Não exibir"
+
+#: src/gui/MovieWindow.ui:523
+msgid "_Fit to window"
+msgstr "Ajustar à _janela"
+
+#: src/gui/MovieWindow.ui:528
+msgid "_Same view"
+msgstr "_Mesma visão"
 
 #: src/gui/MultiDelogoApp.cpp:54
 msgid "Outputs application version and exits"
@@ -595,80 +671,3 @@ msgstr "Desfazer \"%1\""
 #: src/gui/UndoManager.cpp:116
 msgid "Redo \"%1\""
 msgstr "Refazer \"%1\""
-
-#~ msgid "_Select"
-#~ msgstr "_Selecionar"
-
-#~ msgid "Jump to next filter (v)"
-#~ msgstr "Ir para o próximo filtro (v)"
-
-#~ msgid "Jump to previous filter (c)"
-#~ msgstr "Ir para o filtro anterior (c)"
-
-#~ msgid "Remove the selected filter"
-#~ msgstr "Remover o filtro selecionado"
-
-#~ msgid "Create a new project"
-#~ msgstr "Criar um novo projeto"
-
-#~ msgid "New"
-#~ msgstr "Novo"
-
-#~ msgid "Open an existing project"
-#~ msgstr "Abrir um projeto existente"
-
-#~ msgid "Open"
-#~ msgstr "Abrir"
-
-#~ msgid "Save current project"
-#~ msgstr "Salvar projeto atual"
-
-#~ msgid "Save"
-#~ msgstr "Salvar"
-
-#~ msgid "Undo"
-#~ msgstr "Desfazer"
-
-#~ msgid "Redo"
-#~ msgstr "Refazer"
-
-#~ msgid ""
-#~ "Check to make the rectangle where the filter is applied to be displayed "
-#~ "(scrolling the frame image if necessary) when moving between filters"
-#~ msgstr ""
-#~ "Marque para fazer com que o retângulo onde o filtro é aplicado seja "
-#~ "exibido (rolando a imagem do quadro se necessário) ao mover entre filtros"
-
-#~ msgid "_Scroll to filter"
-#~ msgstr "_Rolar para filtro"
-
-#~ msgid "_Previous frame"
-#~ msgstr "_Quadro anterior"
-
-#~ msgid "Shows only the current frame"
-#~ msgstr "Exibe apenas o quadro atual"
-
-#~ msgid "_Don't display"
-#~ msgstr "_Não exibir"
-
-#~ msgid "Displays the whole previous frame"
-#~ msgstr "Exibe quadro anterior inteiro"
-
-#~ msgid "_Fit to window"
-#~ msgstr "Ajustar à _janela"
-
-#~ msgid ""
-#~ "Displays the previous frame using the same zoom and showing the same "
-#~ "region as the current frame"
-#~ msgstr ""
-#~ "Exibe o quadro anterior com o mesmo nível de zoom e exibindo a mesma "
-#~ "região do quadro atual"
-
-#~ msgid "_Same view"
-#~ msgstr "_Mesma visão"
-
-#~ msgid "Try to automatically find logos in the video"
-#~ msgstr "Tentar procurar logos automaticamente no vídeo"
-
-#~ msgid "Encode current project to a video with the filters applied"
-#~ msgstr "Converter o projeto atual para um vídeo com os filtros aplicados"

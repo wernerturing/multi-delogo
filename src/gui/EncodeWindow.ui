@@ -85,7 +85,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                     </child>
                     <child>
                       <object class="GtkLabel" id="btn_select_file_lbl">
-                        <property name="label">_Select</property>
+                        <property name="label" translatable="yes">_Select</property>
                         <property name="use-underline">True</property>
                       </object>
                     </child>
