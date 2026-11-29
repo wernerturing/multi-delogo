@@ -19,9 +19,9 @@
 #ifndef MDL_MULTI_DELOGO_APP_H
 #define MDL_MULTI_DELOGO_APP_H
 
-#include <gtkmm.h>
+#include <optional>
 
-#include <boost/optional.hpp>
+#include <gtkmm.h>
 
 #include "filter-generator/FilterData.hpp"
 
@@ -29,7 +29,7 @@
 
 
 namespace mdl {
-  typedef boost::optional<Glib::RefPtr<Gio::File>> maybe_file;
+  typedef std::optional<Glib::RefPtr<Gio::File>> maybe_file;
 
   class MultiDelogoApp : public Gtk::Application
   {
@@ -59,7 +59,7 @@ namespace mdl {
       std::string file;
       std::unique_ptr<fg::FilterData> filter_data;
     };
-    typedef boost::optional<Project> maybe_Project;
+    typedef std::optional<Project> maybe_Project;
 
     Gtk::ApplicationWindow* initial_window_;
 
@@ -85,9 +85,7 @@ namespace mdl {
     maybe_file select_file_for_open(const std::string& title,
                                     const Glib::RefPtr<Gtk::FileFilter>& filter);
 
-    void error_dialog(const Glib::ustring& message, Gtk::MessageType type=Gtk::MESSAGE_ERROR);
-
-    void on_hide_window(Gtk::ApplicationWindow* window);
+    void error_dialog(const Glib::ustring& message, Gtk::MessageType type=Gtk::MessageType::ERROR);
   };
 }
 

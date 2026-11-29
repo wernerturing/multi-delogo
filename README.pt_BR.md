@@ -20,7 +20,7 @@ Para compilar o software no Linux, você precisará dos arquivos de desenvolvime
 * opencv
 * boost
 
-Você também precisará de um compilar C++11 e do `make`.
+Você também precisará de um compilador C++17 e do `make`.
 
 Baixe a última versão da [página de releaes](https://github.com/wernerturing/multi-delogo/releases), descompacte o arquivo, e rode
 

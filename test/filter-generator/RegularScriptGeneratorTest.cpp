@@ -16,10 +16,11 @@
  * You should have received a copy of the GNU General Public License
  * along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
  */
-#include <clocale>
 #include <memory>
 #include <string>
 #include <sstream>
+#include <locale>
+#include <optional>
 
 #include "FilterList.hpp"
 #include "Filters.hpp"
@@ -37,6 +38,8 @@ using namespace fg;
 
 BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script)
 {
+  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+
   FilterList list;
   list.insert(1, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
   list.insert(501, filter_ptr(new DrawboxFilter(20, 21, 22, 23)));
@@ -44,7 +47,7 @@ BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script)
   list.insert(1301, filter_ptr(new DrawboxFilter(30, 31, 32, 33)));
   list.insert(2001, filter_ptr(new DrawboxFilter(40, 41, 42, 43)));
   list.insert(2501, filter_ptr(new SpeedFilter(1.5)));
-  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1920, 1080, 25, boost::none, boost::none, false);
+  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1920, 1080, 25, std::nullopt, std::nullopt, false);
 
   std::ostringstream out;
   g->generate_ffmpeg_script(out);
@@ -64,11 +67,15 @@ BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script)
     "[0:a]atrim=start=100.000,asetpts=PTS-STARTPTS,atempo=1.500000[as5];\n"
     "[vs0][as0][vs1][as1][vs2][as2][vs3][as3][vs4][as4][vs5][as5]concat=n=6:v=1:a=1[out_v][out_a]";
   BOOST_CHECK_EQUAL(out.str(), expected);
+
+  std::locale::global(previous_locale);
 }
 
 
 BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script_with_scaling)
 {
+  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+
   FilterList list;
   list.insert(1, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
   list.insert(501, filter_ptr(new DrawboxFilter(20, 21, 22, 23)));
@@ -84,6 +91,8 @@ BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script_with_scaling)
     "[0:a]atrim=start=20.000,asetpts=PTS-STARTPTS[as1];\n"
     "[vs0][as0][vs1][as1]concat=n=2:v=1:a=1[out_v][out_a]";
   BOOST_CHECK_EQUAL(out.str(), expected);
+
+  std::locale::global(previous_locale);
 }
 
 
@@ -96,7 +105,7 @@ BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script_without_audio)
   list.insert(1301, filter_ptr(new DrawboxFilter(30, 31, 32, 33)));
   list.insert(2001, filter_ptr(new DrawboxFilter(40, 41, 42, 43)));
   list.insert(2501, filter_ptr(new SpeedFilter(1.5)));
-  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1920, 1080, 25, boost::none, boost::none, true);
+  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1920, 1080, 25, std::nullopt, std::nullopt, true);
 
   std::ostringstream out;
   g->generate_ffmpeg_script(out);
@@ -120,7 +129,7 @@ BOOST_AUTO_TEST_CASE(cut_filters_simply_skip_that_segment)
   list.insert(201, filter_ptr(new NullFilter()));
   list.insert(501, filter_ptr(new CutFilter()));
   list.insert(1001, filter_ptr(new NullFilter()));
-  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1280, 720, 24, boost::none, boost::none, false);
+  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1280, 720, 24, std::nullopt, std::nullopt, false);
 
   std::ostringstream out;
   g->generate_ffmpeg_script(out);
@@ -141,7 +150,7 @@ BOOST_AUTO_TEST_CASE(should_copy_first_segment_unchanged_if_first_filter_does_no
   list.insert(101, filter_ptr(new CutFilter()));
   list.insert(201, filter_ptr(new NullFilter()));
   list.insert(501, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
-  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1280, 720, 24, boost::none, boost::none, false);
+  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1280, 720, 24, std::nullopt, std::nullopt, false);
 
   std::ostringstream out;
   g->generate_ffmpeg_script(out);
@@ -162,7 +171,7 @@ BOOST_AUTO_TEST_CASE(should_work_for_a_one_filter_list)
 {
   FilterList list;
   list.insert(1, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
-  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1920, 1080, 24, boost::none, boost::none, false);
+  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1920, 1080, 24, std::nullopt, std::nullopt, false);
 
   std::ostringstream out;
   g->generate_ffmpeg_script(out);
@@ -177,12 +186,11 @@ BOOST_AUTO_TEST_CASE(should_work_for_a_one_filter_list)
 
 BOOST_AUTO_TEST_CASE(fps_should_use_dot_as_decimal_separator_regardless_of_locale)
 {
-  char* previous_locale = setlocale(LC_NUMERIC, nullptr);
-  setlocale(LC_NUMERIC, "pt_BR.UTF-8");
+  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
 
   FilterList list;
   list.insert(1, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
-  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1920, 1080, 24, boost::none, boost::none, false);
+  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1920, 1080, 24, std::nullopt, std::nullopt, false);
 
   std::ostringstream out;
   g->generate_ffmpeg_script(out);
@@ -193,7 +201,7 @@ BOOST_AUTO_TEST_CASE(fps_should_use_dot_as_decimal_separator_regardless_of_local
     "[vs0][as0]concat=n=1:v=1:a=1[out_v][out_a]";
   BOOST_CHECK_EQUAL(out.str(), expected);
 
-  setlocale(LC_NUMERIC, previous_locale);
+  std::locale::global(previous_locale);
 }
 
 
@@ -204,7 +212,7 @@ BOOST_AUTO_TEST_CASE(should_calculate_number_of_frames_in_result)
   list.insert(601, filter_ptr(new CutFilter()));
   list.insert(1001, filter_ptr(new DrawboxFilter(20, 21, 22, 23)));
   list.insert(2001, filter_ptr(new CutFilter()));
-  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1280, 720, 25, boost::none, boost::none, false);
+  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1280, 720, 25, std::nullopt, std::nullopt, false);
 
   // Only works after the script has been generated
   std::ostringstream out;

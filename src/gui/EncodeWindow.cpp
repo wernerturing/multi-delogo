@@ -18,6 +18,7 @@
  */
 #include <memory>
 #include <string>
+#include <optional>
 
 #include <boost/algorithm/string/join.hpp>
 
@@ -42,9 +43,8 @@ EncodeWindow* EncodeWindow::create(std::unique_ptr<fg::FilterData> filter_data,
                                    int total_frames, double fps)
 {
   auto builder = Gtk::Builder::create_from_resource("/wt/multi-delogo/EncodeWindow.ui");
-  EncodeWindow* window = nullptr;
-  builder->get_widget_derived("encode_window", window, std::move(filter_data),
-                              frame_width, frame_height, total_frames, fps);
+  EncodeWindow* window = Gtk::Builder::get_widget_derived<EncodeWindow>(builder, "encode_window", std::move(filter_data),
+                                                                        frame_width, frame_height, total_frames, fps);
   return window;
 }
 
@@ -79,72 +79,62 @@ EncodeWindow::EncodeWindow(BaseObjectType* cobject,
 
 void EncodeWindow::configure_widgets(const Glib::RefPtr<Gtk::Builder>& builder)
 {
-  builder->get_widget("txt_file", txt_file_);
-  Gtk::Button* btn_select_file = nullptr;
-  builder->get_widget("btn_select_file", btn_select_file);
+  txt_file_ = builder->get_widget<Gtk::Entry>("txt_file");
+  Gtk::Button* btn_select_file = builder->get_widget<Gtk::Button>("btn_select_file");
   btn_select_file->signal_clicked().connect(sigc::mem_fun(*this, &EncodeWindow::on_select_file));
 
-  Gtk::Box* box_file_selection = nullptr;
-  builder->get_widget("box_file_selection", box_file_selection);
+  Gtk::Box* box_file_selection = builder->get_widget<Gtk::Box>("box_file_selection");
   widgets_to_disable_.push_back(box_file_selection);
 
-  Gtk::RadioButton* btn_h264 = nullptr;
-  builder->get_widget("btn_h264", btn_h264);
+  Gtk::CheckButton* btn_h264 = builder->get_widget<Gtk::CheckButton>("btn_h264");
   btn_h264->signal_toggled().connect(
     sigc::bind(sigc::mem_fun(*this, &EncodeWindow::on_codec),
                FFmpegExecutor::Codec::H264));
-  Gtk::RadioButton* btn_h265 = nullptr;
-  builder->get_widget("btn_h265", btn_h265);
+  Gtk::CheckButton* btn_h265 = builder->get_widget<Gtk::CheckButton>("btn_h265");
   btn_h265->signal_toggled().connect(
     sigc::bind(sigc::mem_fun(*this, &EncodeWindow::on_codec),
                FFmpegExecutor::Codec::H265));
 
-  Gtk::Box* box_codec = nullptr;
-  builder->get_widget("box_codec", box_codec);
+  Gtk::Box* box_codec = builder->get_widget<Gtk::Box>("box_codec");
   widgets_to_disable_.push_back(box_codec);
 
-  builder->get_widget("txt_quality", txt_quality_);
-  builder->get_widget("cmb_preset", cmb_preset_);
+  txt_quality_ = builder->get_widget<Gtk::SpinButton>("txt_quality");
+  cmb_preset_ = builder->get_widget<Gtk::ComboBoxText>("cmb_preset");
+  cmb_preset_->set_active_text("medium");
 
-  Gtk::Box* box_quality = nullptr;
-  builder->get_widget("box_quality", box_quality);
+  Gtk::Box* box_quality = builder->get_widget<Gtk::Box>("box_quality");
   widgets_to_disable_.push_back(box_quality);
 
-  builder->get_widget("chk_scale", chk_scale_);
+  chk_scale_ = builder->get_widget<Gtk::CheckButton>("chk_scale");
   chk_scale_->signal_toggled().connect(sigc::mem_fun(*this, &EncodeWindow::on_scale_toggled));
-  builder->get_widget("txt_scale_width", txt_scale_width_);
-  builder->get_widget("txt_scale_height", txt_scale_height_);
+  txt_scale_width_ = builder->get_widget<Gtk::SpinButton>("txt_scale_width");
+  txt_scale_height_ = builder->get_widget<Gtk::SpinButton>("txt_scale_height");
 
-  Gtk::Box* box_scale = nullptr;
-  builder->get_widget("box_scale", box_scale);
+  Gtk::Box* box_scale = builder->get_widget<Gtk::Box>("box_scale");
   widgets_to_disable_.push_back(box_scale);
 
-  builder->get_widget("chk_no_audio", chk_no_audio_);
+  chk_no_audio_ = builder->get_widget<Gtk::CheckButton>("chk_no_audio");
   widgets_to_disable_.push_back(chk_no_audio_);
 
-  Gtk::Button* btn_cmd_line = nullptr;
-  builder->get_widget("btn_cmd_line", btn_cmd_line);
+  Gtk::Button* btn_cmd_line = builder->get_widget<Gtk::Button>("btn_cmd_line");
   btn_cmd_line->signal_clicked().connect(sigc::mem_fun(*this, &EncodeWindow::on_show_cmd_line));
 
-  Gtk::Button* btn_script = nullptr;
-  builder->get_widget("btn_script", btn_script);
+  Gtk::Button* btn_script = builder->get_widget<Gtk::Button>("btn_script");
   btn_script->signal_clicked().connect(sigc::mem_fun(*this, &EncodeWindow::on_generate_script));
 
-  Gtk::Button* btn_encode = nullptr;
-  builder->get_widget("btn_encode", btn_encode);
+  Gtk::Button* btn_encode = builder->get_widget<Gtk::Button>("btn_encode");
   btn_encode->signal_clicked().connect(sigc::mem_fun(*this, &EncodeWindow::on_encode));
 
-  Gtk::Box* box_buttons = nullptr;
-  builder->get_widget("box_buttons", box_buttons);
+  Gtk::Box* box_buttons = builder->get_widget<Gtk::Box>("box_buttons");
   widgets_to_disable_.push_back(box_buttons);
 
-  builder->get_widget("lbl_status", lbl_status_);
-  builder->get_widget_derived("progress_bar", progress_bar_);
-  builder->get_widget("btn_log", btn_log_);
+  lbl_status_ = builder->get_widget<Gtk::Label>("lbl_status");
+  progress_bar_ = Gtk::Builder::get_widget_derived<ETRProgressBar>(builder, "progress_bar");
+  btn_log_ = builder->get_widget<Gtk::Button>("btn_log");
   btn_log_->signal_clicked().connect(sigc::mem_fun(*this, &EncodeWindow::on_view_log));
 
-  builder->get_widget("box_progress", box_progress_);
-  box_progress_->hide();
+  box_progress_ = builder->get_widget<Gtk::Box>("box_progress");
+  box_progress_->set_visible(false);
 
   on_codec(FFmpegExecutor::Codec::H264);
 }
@@ -152,12 +142,13 @@ void EncodeWindow::configure_widgets(const Glib::RefPtr<Gtk::Builder>& builder)
 
 void EncodeWindow::on_select_file()
 {
-  Gtk::FileChooserDialog dlg(*this, _("Select output file"), Gtk::FILE_CHOOSER_ACTION_SAVE);
-  dlg.add_button(_("_Cancel"), Gtk::RESPONSE_CANCEL);
-  dlg.add_button(_("_Save"), Gtk::RESPONSE_OK);
-  dlg.set_current_folder(Glib::path_get_dirname(filter_data_->movie_file()));
+  Gtk::FileChooserDialog dlg(*this, _("Select output file"), Gtk::FileChooser::Action::SAVE);
+  dlg.add_button(_("_Cancel"), Gtk::ResponseType::CANCEL);
+  dlg.add_button(_("_Save"), Gtk::ResponseType::OK);
+  auto folder = Gio::File::create_for_path(Glib::path_get_dirname(filter_data_->movie_file()));
+  dlg.set_current_folder(folder);
 
-  if (run_dialog_sync(dlg) == Gtk::RESPONSE_OK) {
+  if (run_dialog_sync(dlg) == Gtk::ResponseType::OK) {
     txt_file_->set_text(dlg.get_file()->get_path());
   }
 }
@@ -201,19 +192,18 @@ void EncodeWindow::on_encode()
 
     lbl_status_->set_text(_("Encoding in progress"));
     progress_bar_->reset();
-    box_progress_->set_no_show_all(false);
-    box_progress_->show_all();
+    box_progress_->set_visible();
 
     disable_widgets();
-    btn_log_->hide();
+    btn_log_->set_visible(false);
   } catch (ScriptGenerationException& e) {
     message_dialog(*this,
                    Glib::ustring::compose(_("Error generating filter script for FFmpeg: %1"), e.what()),
-                   Gtk::MESSAGE_ERROR);
+                   Gtk::MessageType::ERROR);
   } catch (FFmpegStartException& e) {
     auto msg = Glib::ustring::compose(_("Could not execute FFmpeg: %1"),
                                       e.what());
-    message_dialog(*this, msg, Gtk::MESSAGE_ERROR);
+    message_dialog(*this, msg, Gtk::MessageType::ERROR);
   }
 }
 
@@ -231,11 +221,11 @@ void EncodeWindow::on_generate_script()
   try {
     ffmpeg_.generate_script(file);
 
-    message_dialog(*this, _("Filter script generated"), Gtk::MESSAGE_INFO);
+    message_dialog(*this, _("Filter script generated"), Gtk::MessageType::INFO);
   } catch (ScriptGenerationException& e) {
     auto msg = Glib::ustring::compose(_("Could not open file %1: %2"),
                                       file, e.what());
-    message_dialog(*this, msg, Gtk::MESSAGE_ERROR);
+    message_dialog(*this, msg, Gtk::MessageType::ERROR);
     return;
   }
 }
@@ -262,7 +252,7 @@ void EncodeWindow::on_show_cmd_line()
 bool EncodeWindow::check_file(const std::string& file)
 {
   if (file.empty()) {
-    message_dialog(*this, _("Please select the output file"), Gtk::MESSAGE_ERROR);
+    message_dialog(*this, _("Please select the output file"), Gtk::MessageType::ERROR);
     return false;
   }
 
@@ -280,11 +270,11 @@ EncodeWindow::Generator EncodeWindow::get_generator()
 {
   bool scale = chk_scale_->get_active();
   fg::maybe_int scale_width  = scale
-    ? boost::make_optional(txt_scale_width_->get_value_as_int())
-    : boost::none;
+    ? std::make_optional(txt_scale_width_->get_value_as_int())
+    : std::nullopt;
   fg::maybe_int scale_height = scale
-    ? boost::make_optional(txt_scale_height_->get_value_as_int())
-    : boost::none;
+    ? std::make_optional(txt_scale_height_->get_value_as_int())
+    : std::nullopt;
 
   bool no_audio = chk_no_audio_->get_active();
 
@@ -298,7 +288,7 @@ EncodeWindow::Generator EncodeWindow::get_generator()
 void EncodeWindow::on_ffmpeg_finished(bool success, const std::string& error)
 {
   enable_widgets();
-  btn_log_->show();
+  btn_log_->set_visible();
 
   progress_bar_->set_finished();
 
@@ -333,7 +323,7 @@ void EncodeWindow::on_view_log()
 }
 
 
-bool EncodeWindow::on_delete_event(GdkEventAny*)
+bool EncodeWindow::on_close_request()
 {
   // Returning false calls the default handler (which closes the window)
   return confirm_close() == false;
@@ -361,9 +351,8 @@ bool EncodeWindow::confirm_close()
 LogWindow* LogWindow::create(Gtk::Window& parent, const std::string& log)
 {
   auto builder = Gtk::Builder::create_from_resource("/wt/multi-delogo/LogWindow.ui");
-  LogWindow* window = nullptr;
-  builder->get_widget_derived("log_window", window,
-                              parent, log);
+  LogWindow* window = Gtk::Builder::get_widget_derived<LogWindow>(builder, "log_window",
+                                                                  parent, log);
   return window;
 }
 
@@ -375,7 +364,6 @@ LogWindow::LogWindow(BaseObjectType* cobject,
 {
   set_transient_for(parent);
 
-  Gtk::TextView* txt = nullptr;
-  builder->get_widget("txt_log", txt);
+  Gtk::TextView* txt = builder->get_widget<Gtk::TextView>("txt_log");
   txt->get_buffer()->set_text(log);
 }

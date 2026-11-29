@@ -22,7 +22,7 @@ To compile the software on Linux, you'll need development files for the followin
 * opencv
 * boost
 
-You'll also need a C++11 compiler and `make`.
+You'll also need a C++17 compiler and `make`.
 
 Download the latest release from the [releases page](https://github.com/wernerturing/multi-delogo/releases), extract it, and run
 

@@ -20,6 +20,7 @@
 #include <string>
 #include <iostream>
 #include <fstream>
+#include <optional>
 
 #include <gtkmm.h>
 #include <glibmm/i18n.h>
@@ -44,21 +45,21 @@ const std::string MultiDelogoApp::EXTENSION_ = "mdl";
 
 
 MultiDelogoApp::MultiDelogoApp()
-  : Gtk::Application("wt.multi-delogo", Gio::APPLICATION_HANDLES_OPEN)
+  : Gtk::Application("wt.multi-delogo", Gio::Application::Flags::HANDLES_OPEN)
   , initial_window_(nullptr)
 {
   add_action("new", sigc::mem_fun(*this, &MultiDelogoApp::on_new_project));
   add_action("open", sigc::mem_fun(*this, &MultiDelogoApp::on_open_project));
 
-  add_main_option_entry(OPTION_TYPE_BOOL, "version", '\0', _("Outputs application version and exits"));
-  add_main_option_entry(OPTION_TYPE_BOOL, "verbose", 'v', _("Outputs debugging information"));
-  signal_handle_local_options().connect(sigc::mem_fun(*this, &MultiDelogoApp::handle_options));
+  add_main_option_entry(OptionType::BOOL, "version", '\0', _("Outputs application version and exits"));
+  add_main_option_entry(OptionType::BOOL, "verbose", 'v', _("Outputs debugging information"));
+  signal_handle_local_options().connect(sigc::mem_fun(*this, &MultiDelogoApp::handle_options), true);
 }
 
 
 Glib::RefPtr<MultiDelogoApp> MultiDelogoApp::create()
 {
-  return Glib::RefPtr<MultiDelogoApp>(new MultiDelogoApp());
+  return Glib::make_refptr_for_instance<MultiDelogoApp>(new MultiDelogoApp());
 }
 
 
@@ -127,7 +128,7 @@ MultiDelogoApp::maybe_Project MultiDelogoApp::open_or_create_project(const std::
     auto msg = Glib::ustring::compose(_("Could not open file %1: %2"),
                                       file, Glib::strerror(errno));
     error_dialog(msg);
-    return boost::none;
+    return std::nullopt;
   }
 
   if (fg::FilterData::is_filter_data(file_stream)) {
@@ -147,7 +148,7 @@ MultiDelogoApp::maybe_Project MultiDelogoApp::open_project(const std::string& pr
   } catch (fg::Exception& e) {
     auto msg = Glib::ustring::compose(_("Invalid data in file %1"), project_file);
     error_dialog(msg);
-    return boost::none;
+    return std::nullopt;
   }
 
   Project pr{.file = project_file, .filter_data = std::move(filter_data)};
@@ -163,7 +164,7 @@ MultiDelogoApp::maybe_Project MultiDelogoApp::create_project(const std::string& 
                               _("Start a _new project"),
                               _("_Continue existing project"))) {
     open_file(project_file);
-    return boost::none;
+    return std::nullopt;
   }
 
   std::unique_ptr<fg::FilterData> filter_data(new fg::FilterData());
@@ -200,14 +201,14 @@ bool MultiDelogoApp::select_new_movie_file_if_necessary(fg::FilterData& filter_d
   }
 
   auto msg = Glib::ustring::compose(_("Movie file %1 in project could not be opened. Please select the movie file."), filter_data.movie_file());
-  error_dialog(msg, Gtk::MESSAGE_WARNING);
+  error_dialog(msg, Gtk::MessageType::WARNING);
 
   maybe_file new_file = select_movie_file();
   if (!new_file) {
     return false;
   }
 
-  filter_data.set_movie_file(new_file.get()->get_path());
+  filter_data.set_movie_file((*new_file)->get_path());
   return true;
 }
 
@@ -215,23 +216,13 @@ bool MultiDelogoApp::select_new_movie_file_if_necessary(fg::FilterData& filter_d
 void MultiDelogoApp::register_window(Gtk::ApplicationWindow* window)
 {
   if (window != initial_window_ && initial_window_) {
-    initial_window_->hide();
-    initial_window_ = nullptr; // Will be deleted in on_hide_window
+    initial_window_->close();
+    delete initial_window_;
+    initial_window_ = nullptr;
   }
 
-  window->signal_hide().connect(
-    sigc::bind(sigc::mem_fun(*this, &MultiDelogoApp::on_hide_window),
-               window));
-
   add_window(*window);
-  window->show_all();
   window->present();
-}
-
-
-void MultiDelogoApp::on_hide_window(Gtk::ApplicationWindow* window)
-{
-  delete window;
 }
 
 
@@ -304,8 +295,8 @@ maybe_file MultiDelogoApp::select_file_for_open(const std::string& title,
   if (initial_window_) {
     dlg.set_transient_for(*initial_window_);
   }
-  dlg.add_button(_("_Cancel"), Gtk::RESPONSE_CANCEL);
-  dlg.add_button(_("_Open"), Gtk::RESPONSE_OK);
+  dlg.add_button(_("_Cancel"), Gtk::ResponseType::CANCEL);
+  dlg.add_button(_("_Open"), Gtk::ResponseType::OK);
 
   auto filter_all = Gtk::FileFilter::create();
   filter_all->set_name(_("All files"));
@@ -316,10 +307,10 @@ maybe_file MultiDelogoApp::select_file_for_open(const std::string& title,
 
   int response = run_dialog_sync(dlg);
 
-  if (response == Gtk::RESPONSE_OK) {
-    return boost::make_optional(dlg.get_file());
+  if (response == Gtk::ResponseType::OK) {
+    return std::make_optional(dlg.get_file());
   } else {
-    return boost::none;
+    return std::nullopt;
   }
 }
 

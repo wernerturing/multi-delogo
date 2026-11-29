@@ -21,7 +21,6 @@
 
 #include <gtkmm.h>
 
-#include <boost/optional.hpp>
 #include <boost/variant2.hpp>
 
 #include "filter-generator/Filters.hpp"
@@ -76,6 +75,8 @@ namespace mdl {
 
     FilterPanel* create(int start_frame, fg::filter_ptr filter);
     FilterPanel* create(int start_frame, fg::FilterType type);
+
+    static FilterPanel::Parameters parameters_for(fg::filter_ptr filter);
 
   private:
     int max_frame_;

@@ -1,3 +1,8 @@
+## Unreleased
+
+* The project is now based on gtkmm 4.
+
+
 ## 2.6.0
 
 * Ctrl-S added as a shortcut to save the project.
