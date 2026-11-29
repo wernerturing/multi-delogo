@@ -22,8 +22,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: multi-delogo\n"
 "Report-Msgid-Bugs-To: werner.turing@protonmail.com\n"
-"POT-Creation-Date: 2025-12-01 08:19-0300\n"
-"PO-Revision-Date: 2025-12-01 08:20-0300\n"
+"POT-Creation-Date: 2026-11-29 10:55-0300\n"
+"PO-Revision-Date: 2026-11-29 11:00-0300\n"
 "Last-Translator: Werner Turing <werner.turing@protonmail.com>\n"
 "Language-Team: Werner Turing <werner.turing@protonmail.com>\n"
 "Language: pt_BR\n"
@@ -32,15 +32,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/gui/Coordinator.cpp:371
+#: src/gui/Coordinator.cpp:425
 msgid "Overwrite filter starting at frame %1?"
 msgstr "Sobrescrever filtro iniciando em %1?"
 
-#: src/gui/Coordinator.cpp:372 src/gui/EncodeWindow.cpp:276
+#: src/gui/Coordinator.cpp:426 src/gui/EncodeWindow.cpp:262
 msgid "_Overwrite"
 msgstr "_Sobrescrever"
 
-#: src/gui/Coordinator.cpp:372
+#: src/gui/Coordinator.cpp:426
 msgid "_Don't overwrite"
 msgstr "_Não sobrescrever"
 
@@ -68,65 +68,65 @@ msgstr "Alterar quadro inicial de %1 para %2"
 msgid "Shift starting frames by %1 from %2 to %3"
 msgstr "Alterar quadros iniciais em %1 de %2 para %3"
 
-#: src/gui/EncodeWindow.cpp:154
+#: src/gui/EncodeWindow.cpp:145
 msgid "Select output file"
 msgstr "Selecione o arquivo de destino"
 
-#: src/gui/EncodeWindow.cpp:155 src/gui/EncodeWindow.cpp:276
-#: src/gui/FindLogosWindow.cpp:206 src/gui/MultiDelogoApp.cpp:307
+#: src/gui/EncodeWindow.cpp:146 src/gui/EncodeWindow.cpp:262
+#: src/gui/FindLogosWindow.cpp:203 src/gui/MultiDelogoApp.cpp:298
 msgid "_Cancel"
 msgstr "_Cancelar"
 
-#: src/gui/EncodeWindow.cpp:156
+#: src/gui/EncodeWindow.cpp:147
 msgid "_Save"
 msgstr "_Salvar"
 
-#: src/gui/EncodeWindow.cpp:201
+#: src/gui/EncodeWindow.cpp:193
 msgid "Encoding in progress"
 msgstr "Conversão sendo executada"
 
-#: src/gui/EncodeWindow.cpp:210
+#: src/gui/EncodeWindow.cpp:201
 msgid "Error generating filter script for FFmpeg: %1"
 msgstr "Erro ao gerar script de filtros para o FFmpeg: %1"
 
-#: src/gui/EncodeWindow.cpp:214
+#: src/gui/EncodeWindow.cpp:204
 msgid "Could not execute FFmpeg: %1"
 msgstr "Não foi possível executar o FFmpeg: %1"
 
-#: src/gui/EncodeWindow.cpp:235
+#: src/gui/EncodeWindow.cpp:224
 msgid "Filter script generated"
 msgstr "Script com filtros gerado"
 
-#: src/gui/EncodeWindow.cpp:238 src/gui/MultiDelogoApp.cpp:127
-#: src/gui/MultiDelogoApp.cpp:243
+#: src/gui/EncodeWindow.cpp:226 src/gui/MultiDelogoApp.cpp:128
+#: src/gui/MultiDelogoApp.cpp:234
 msgid "Could not open file %1: %2"
 msgstr "Não foi possível abrir o arquivo %1: %2"
 
-#: src/gui/EncodeWindow.cpp:256
+#: src/gui/EncodeWindow.cpp:243
 msgid "FILTER_FILE"
 msgstr "ARQUIVO_DE_FILTROS"
 
-#: src/gui/EncodeWindow.cpp:260
+#: src/gui/EncodeWindow.cpp:247
 msgid "FFmpeg command line"
 msgstr "Linha de comando FFmpeg"
 
-#: src/gui/EncodeWindow.cpp:268
+#: src/gui/EncodeWindow.cpp:255
 msgid "Please select the output file"
 msgstr "Por favor selecione o arquivo de destino"
 
-#: src/gui/EncodeWindow.cpp:275
+#: src/gui/EncodeWindow.cpp:261
 msgid "File %1 already exists. Overwrite?"
 msgstr "Arquivo %1 já existe. Sobrescrever?"
 
-#: src/gui/EncodeWindow.cpp:310
+#: src/gui/EncodeWindow.cpp:296
 msgid "Encoding finished successfully"
 msgstr "Conversão terminou com sucesso"
 
-#: src/gui/EncodeWindow.cpp:312
+#: src/gui/EncodeWindow.cpp:298
 msgid "Encoding failed: %1"
 msgstr "Conversão falhou: %1"
 
-#: src/gui/EncodeWindow.cpp:347
+#: src/gui/EncodeWindow.cpp:340
 msgid ""
 "Encoding is in progress. If it is cancelled now, it'll be necessary to "
 "restart encoding from the beginning. Really cancel?"
@@ -134,47 +134,43 @@ msgstr ""
 "A conversão está sendo executada. Se for cancelada agora, será necesário "
 "reiniciar a conversão do começo. Realmente deseja cancelar?"
 
-#: src/gui/EncodeWindow.cpp:348
+#: src/gui/EncodeWindow.cpp:341
 msgid "C_ancel encoding"
 msgstr "C_ancelar conversão"
 
-#: src/gui/EncodeWindow.cpp:348 src/gui/FindLogosWindow.cpp:234
+#: src/gui/EncodeWindow.cpp:341 src/gui/FindLogosWindow.cpp:227
 msgid "_Continue"
 msgstr "_Continuar"
 
-#: src/gui/EncodeWindow.ui:61
+#: src/gui/EncodeWindow.ui:46
 msgid "Encode video"
 msgstr "Converter vídeo"
 
-#: src/gui/EncodeWindow.ui:78
+#: src/gui/EncodeWindow.ui:62
 msgid "_Output file:"
 msgstr "_Arquivo de destino:"
 
-#: src/gui/EncodeWindow.ui:101
-msgid "_Select"
-msgstr "_Selecionar"
-
-#: src/gui/EncodeWindow.ui:131
+#: src/gui/EncodeWindow.ui:105
 msgid "Video format:"
 msgstr "Formato do vídeo:"
 
-#: src/gui/EncodeWindow.ui:145
+#: src/gui/EncodeWindow.ui:113
 msgid "Most compatible video format. If in doubt, use this format"
 msgstr ""
 "Formato de vídeo mais compatível. Se estiver em dúvida, use este formato"
 
-#: src/gui/EncodeWindow.ui:162
+#: src/gui/EncodeWindow.ui:122
 msgid ""
 "A newer format that produces smaller video files. May not work on all players"
 msgstr ""
 "Um formato mais novo que gera arquivos menores. Pode não ser suportado por "
 "todos os players"
 
-#: src/gui/EncodeWindow.ui:191
+#: src/gui/EncodeWindow.ui:135
 msgid "_Quality:"
 msgstr "_Qualidade:"
 
-#: src/gui/EncodeWindow.ui:205
+#: src/gui/EncodeWindow.ui:145
 msgid ""
 "CRF value to use for encoding. Lower values generally lead to higher "
 "quality, but bigger files. If in doubt, accept the default"
@@ -183,27 +179,27 @@ msgstr ""
 "produzem melhor qualidade, mas arquivos maiores. Se estiver em dúvida, use o "
 "padrão"
 
-#: src/gui/EncodeWindow.ui:219
+#: src/gui/EncodeWindow.ui:150
 msgid "_Preset:"
 msgstr "_Predefinição:"
 
-#: src/gui/EncodeWindow.ui:264
+#: src/gui/EncodeWindow.ui:177
 msgid "Sc_ale:"
 msgstr "_Redimensionar:"
 
-#: src/gui/EncodeWindow.ui:328
+#: src/gui/EncodeWindow.ui:211
 msgid "_No audio"
 msgstr "_Sem áudio"
 
-#: src/gui/EncodeWindow.ui:332
+#: src/gui/EncodeWindow.ui:212
 msgid "Remove audio from the encoded video"
 msgstr "Remover áudio do vídeo convertido"
 
-#: src/gui/EncodeWindow.ui:351
+#: src/gui/EncodeWindow.ui:225
 msgid "_Generate filter script"
 msgstr "_Gerar script com filtros"
 
-#: src/gui/EncodeWindow.ui:355
+#: src/gui/EncodeWindow.ui:227
 msgid ""
 "Generates a FFmpeg filter script file that can be used to encode the video. "
 "Use this option if you want to run FFmpeg manually with custom encoding "
@@ -213,19 +209,19 @@ msgstr ""
 "converter o vídeo. Selecione esta opção se você quiser executar o FFmpeg "
 "manualmente com opções de conversão personalizadas"
 
-#: src/gui/EncodeWindow.ui:366 src/gui/MovieWindow.ui:255
+#: src/gui/EncodeWindow.ui:234
 msgid "_Encode"
 msgstr "_Converter"
 
-#: src/gui/EncodeWindow.ui:380
+#: src/gui/EncodeWindow.ui:242
 msgid "Show _command line"
 msgstr "Exibir linha de _comando"
 
-#: src/gui/EncodeWindow.ui:384
+#: src/gui/EncodeWindow.ui:244
 msgid "Show the FFmpeg command line used to encode the video"
 msgstr "Exibir a linha de comando do FFmpeg usada para converter o vídeo"
 
-#: src/gui/EncodeWindow.ui:434
+#: src/gui/EncodeWindow.ui:271
 msgid "View _log"
 msgstr "Ver _log"
 
@@ -264,7 +260,7 @@ msgstr "Quadro inicial"
 msgid "Filter"
 msgstr "Filtro"
 
-#: src/gui/FilterPanels.cpp:35 src/gui/ShiftFramesWindow.ui:90
+#: src/gui/FilterPanels.cpp:35 src/gui/ShiftFramesWindow.ui:68
 msgid "_Start frame:"
 msgstr "_Quadro inicial:"
 
@@ -288,7 +284,7 @@ msgstr "_largura:"
 msgid "_height:"
 msgstr "_altura:"
 
-#: src/gui/FindLogosWindow.cpp:154
+#: src/gui/FindLogosWindow.cpp:152
 msgid ""
 "Invalid logo duration: maximum duration must be greater than or than the "
 "minimum duration"
@@ -296,7 +292,7 @@ msgstr ""
 "Duração do logo inválida: a duração máxima deve ser maior ou igual que a "
 "duração mínima"
 
-#: src/gui/FindLogosWindow.cpp:205
+#: src/gui/FindLogosWindow.cpp:202
 msgid ""
 "There are already filters in the range specified for the search. Do you want "
 "really want to continue?"
@@ -304,131 +300,131 @@ msgstr ""
 "Já existem filtros no intervalo para pesquisa especificado. Você realmente "
 "deseja continuar?"
 
-#: src/gui/FindLogosWindow.cpp:206
+#: src/gui/FindLogosWindow.cpp:203
 msgid "_Find logos"
 msgstr "_Procurar logos"
 
-#: src/gui/FindLogosWindow.cpp:233
+#: src/gui/FindLogosWindow.cpp:226
 msgid "Do you really want to stop finding logos?"
 msgstr "Você realmente deseja parar a busca por logos?"
 
-#: src/gui/FindLogosWindow.cpp:234
+#: src/gui/FindLogosWindow.cpp:227
 msgid "_Stop"
 msgstr "_Parar"
 
-#: src/gui/FindLogosWindow.cpp:255
+#: src/gui/FindLogosWindow.cpp:248
 msgid "Process finished unexpectedly: %1"
 msgstr "Processo terminou inesperadamente: %1"
 
-#: src/gui/FindLogosWindow.ui:30 src/gui/MovieWindow.ui:242
+#: src/gui/FindLogosWindow.ui:27
 msgid "Find logos"
 msgstr "Procurar logos"
 
-#: src/gui/FindLogosWindow.ui:51
+#: src/gui/FindLogosWindow.ui:45
 msgid "Search interval:"
 msgstr "Intervalo de busca:"
 
-#: src/gui/FindLogosWindow.ui:63
+#: src/gui/FindLogosWindow.ui:55
 msgid "_start:"
 msgstr "iní_cio:"
 
-#: src/gui/FindLogosWindow.ui:76
+#: src/gui/FindLogosWindow.ui:67
 msgid "The frame at which to start to search"
 msgstr "Quando onde deve iniciar a busca por logos"
 
-#: src/gui/FindLogosWindow.ui:88
+#: src/gui/FindLogosWindow.ui:77
 msgid "_end:"
 msgstr "_fim:"
 
-#: src/gui/FindLogosWindow.ui:101
+#: src/gui/FindLogosWindow.ui:89
 msgid "The frame at which to end to search"
 msgstr "Quando onde deve terminar a busca por logos"
 
-#: src/gui/FindLogosWindow.ui:113
+#: src/gui/FindLogosWindow.ui:99
 msgid "Logo duration:"
 msgstr "Duração do logo:"
 
-#: src/gui/FindLogosWindow.ui:125
+#: src/gui/FindLogosWindow.ui:109
 msgid "_between:"
 msgstr "e_ntre:"
 
-#: src/gui/FindLogosWindow.ui:138
+#: src/gui/FindLogosWindow.ui:121
 msgid "Minimum number of frames that the logos last"
 msgstr "Número mínimo de quadros que os logos duram"
 
-#: src/gui/FindLogosWindow.ui:150
+#: src/gui/FindLogosWindow.ui:131
 msgid "an_d:"
 msgstr "_e:"
 
-#: src/gui/FindLogosWindow.ui:163
+#: src/gui/FindLogosWindow.ui:143
 msgid "Maximum number of frames that the logos last"
 msgstr "Número máximo de quadros que os logos duram"
 
-#: src/gui/FindLogosWindow.ui:175
+#: src/gui/FindLogosWindow.ui:153
 msgid "Logo width:"
 msgstr "Largura do logo:"
 
-#: src/gui/FindLogosWindow.ui:187
+#: src/gui/FindLogosWindow.ui:163
 msgid "_min:"
 msgstr "_mín:"
 
-#: src/gui/FindLogosWindow.ui:200
+#: src/gui/FindLogosWindow.ui:175
 msgid "Minimum width of the possible logos to consider"
 msgstr "Largura mínima dos logos a considerar"
 
-#: src/gui/FindLogosWindow.ui:212
+#: src/gui/FindLogosWindow.ui:185
 msgid "ma_x:"
 msgstr "má_x:"
 
-#: src/gui/FindLogosWindow.ui:225
+#: src/gui/FindLogosWindow.ui:197
 msgid "Maximum width of the possible logos to consider"
 msgstr "Largura máxima dos logos a considerar"
 
-#: src/gui/FindLogosWindow.ui:237
+#: src/gui/FindLogosWindow.ui:207
 msgid "Logo height:"
 msgstr "Altura do logo:"
 
-#: src/gui/FindLogosWindow.ui:249
+#: src/gui/FindLogosWindow.ui:217
 msgid "m_in:"
 msgstr "m_ín:"
 
-#: src/gui/FindLogosWindow.ui:262
+#: src/gui/FindLogosWindow.ui:229
 msgid "Minimum height of the possible logos to consider"
 msgstr "Altura mínima dos logos a considerar"
 
-#: src/gui/FindLogosWindow.ui:274
+#: src/gui/FindLogosWindow.ui:239
 msgid "m_ax:"
 msgstr "m_áx:"
 
-#: src/gui/FindLogosWindow.ui:287
+#: src/gui/FindLogosWindow.ui:251
 msgid "Maximum height of the possible logos to consider"
 msgstr "Altura máxima dos logos a considerar"
 
-#: src/gui/FindLogosWindow.ui:322
+#: src/gui/FindLogosWindow.ui:275
 msgid "Find _logos"
 msgstr "Procurar _logos"
 
-#: src/gui/FindLogosWindow.ui:336 src/gui/ShiftFramesWindow.ui:57
+#: src/gui/FindLogosWindow.ui:283 src/gui/ShiftFramesWindow.ui:45
 msgid "_Close"
 msgstr "Fecha_r"
 
-#: src/gui/FrameNavigator.cpp:189
+#: src/gui/FrameNavigator.cpp:194
 msgid "Could not get frame"
 msgstr "Não foi possível obter o frame"
 
-#: src/gui/InitialWindow.ui:40
+#: src/gui/InitialWindow.ui:27
 msgid "multi-delogo"
 msgstr "multi-delogo"
 
-#: src/gui/InitialWindow.ui:52
+#: src/gui/InitialWindow.ui:39
 msgid "What would you like to do?"
 msgstr "O que deseja fazer?"
 
-#: src/gui/InitialWindow.ui:62 src/gui/MultiDelogoApp.cpp:163
+#: src/gui/InitialWindow.ui:47 src/gui/MultiDelogoApp.cpp:164
 msgid "Start a _new project"
 msgstr "Começar um _novo projeto"
 
-#: src/gui/InitialWindow.ui:79
+#: src/gui/InitialWindow.ui:74
 msgid "_Open an existing project"
 msgstr "_Abrir um projeto existente"
 
@@ -436,13 +432,13 @@ msgstr "_Abrir um projeto existente"
 msgid "FFmpeg log"
 msgstr "Log do FFmpeg"
 
-#: src/gui/MovieWindow.cpp:212
+#: src/gui/MovieWindow.cpp:193
 msgid ""
 "There are no filters. Please define at least one filter before encoding."
 msgstr ""
 "Não há filtros. Por favor defina pelo menos um filtro antes da conversão."
 
-#: src/gui/MovieWindow.cpp:218
+#: src/gui/MovieWindow.cpp:198
 msgid ""
 "Encoding cannot be done when there are 'review' filters. Please change them "
 "to some other filter (such as 'none'), or remove them."
@@ -450,174 +446,86 @@ msgstr ""
 "Não é possível fazer a conversão enquanto há filtros 'review'. Por favor "
 "altere-os para um outro filtro (como 'none'), ou remova-os."
 
-#: src/gui/MovieWindow.ui:30
-msgid "Jump to next filter (v)"
-msgstr "Ir para o próximo filtro (v)"
-
-#: src/gui/MovieWindow.ui:36
-msgid "Jump to previous filter (c)"
-msgstr "Ir para o filtro anterior (c)"
-
-#: src/gui/MovieWindow.ui:43
-msgid "Remove the selected filter"
-msgstr "Remover o filtro selecionado"
-
-#: src/gui/MovieWindow.ui:83
-msgid "Create a new project"
-msgstr "Criar um novo projeto"
-
-#: src/gui/MovieWindow.ui:84
-msgid "New"
-msgstr "Novo"
-
-#: src/gui/MovieWindow.ui:96
-msgid "Open an existing project"
-msgstr "Abrir um projeto existente"
-
-#: src/gui/MovieWindow.ui:97
-msgid "Open"
-msgstr "Abrir"
-
-#: src/gui/MovieWindow.ui:109
-msgid "Save current project"
-msgstr "Salvar projeto atual"
-
-#: src/gui/MovieWindow.ui:110
-msgid "Save"
-msgstr "Salvar"
-
-#: src/gui/MovieWindow.ui:132
-msgid "Undo"
-msgstr "Desfazer"
-
-#: src/gui/MovieWindow.ui:144
-msgid "Redo"
-msgstr "Refazer"
-
-#: src/gui/MovieWindow.ui:166
-msgid ""
-"Check to make the rectangle where the filter is applied to be displayed "
-"(scrolling the frame image if necessary) when moving between filters"
-msgstr ""
-"Marque para fazer com que o retângulo onde o filtro é aplicado seja exibido "
-"(rolando a imagem do quadro se necessário) ao mover entre filtros"
-
-#: src/gui/MovieWindow.ui:167
-msgid "_Scroll to filter"
-msgstr "_Rolar para filtro"
-
-#: src/gui/MovieWindow.ui:180
-msgid "_Previous frame"
-msgstr "_Quadro anterior"
-
-#: src/gui/MovieWindow.ui:190
-msgid "Shows only the current frame"
-msgstr "Exibe apenas o quadro atual"
-
-#: src/gui/MovieWindow.ui:191
-msgid "_Don't display"
-msgstr "_Não exibir"
-
-#: src/gui/MovieWindow.ui:201
-msgid "Displays the whole previous frame"
-msgstr "Exibe quadro anterior inteiro"
-
-#: src/gui/MovieWindow.ui:202
-msgid "_Fit to window"
-msgstr "Ajustar à _janela"
-
-#: src/gui/MovieWindow.ui:212
-msgid ""
-"Displays the previous frame using the same zoom and showing the same region "
-"as the current frame"
-msgstr ""
-"Exibe o quadro anterior com o mesmo nível de zoom e exibindo a mesma região "
-"do quadro atual"
-
-#: src/gui/MovieWindow.ui:213
-msgid "_Same view"
-msgstr "_Mesma visão"
-
-#: src/gui/MovieWindow.ui:241
-msgid "Try to automatically find logos in the video"
-msgstr "Tentar procurar logos automaticamente no vídeo"
-
-#: src/gui/MovieWindow.ui:254
-msgid "Encode current project to a video with the filters applied"
-msgstr "Converter o projeto atual para um vídeo com os filtros aplicados"
-
-#: src/gui/MovieWindow.ui:355
+#: src/gui/MovieWindow.ui:200
 msgid "_Shift starting frames..."
 msgstr "Alterar quadros _iniciais..."
 
-#: src/gui/MovieWindow.ui:385
+#: src/gui/MovieWindow.ui:218
 msgid "Filter:"
 msgstr "Filtro:"
 
-#: src/gui/MovieWindow.ui:559
+#: src/gui/MovieWindow.ui:336
 msgid "Previous frame:"
 msgstr "Quadro anterior:"
 
-#: src/gui/MovieWindow.ui:592
+#: src/gui/MovieWindow.ui:357
+msgid "Jump back 10x number of frames specified in \"jump size\" (q)"
+msgstr "Saltar para frente 10x o número de quadros especificado em \"tamanho do salto\" (q)"
+
+#: src/gui/MovieWindow.ui:365
 msgid "Jump back the number of frames specified in \"jump size\" (a)"
 msgstr ""
 "Saltar para frente o número de quadros especificado em \"tamanho do salto\" "
 "(a)"
 
-#: src/gui/MovieWindow.ui:606
+#: src/gui/MovieWindow.ui:373
 msgid "Move back one frame (s)"
 msgstr "Voltar um quadro (s)"
 
-#: src/gui/MovieWindow.ui:618
+#: src/gui/MovieWindow.ui:381
 msgid "Current frame number"
 msgstr "Número do quadro atual"
 
-#: src/gui/MovieWindow.ui:645
+#: src/gui/MovieWindow.ui:395
 msgid "Move forward one frame (d)"
 msgstr "Avançar um quadro (d)"
 
-#: src/gui/MovieWindow.ui:659
+#: src/gui/MovieWindow.ui:403
 msgid "Jump forward the number of frames specified in \"jump size\" (f)"
 msgstr ""
 "Saltar para trás o número de quadros especificado em \"tamanho do salto\" (f)"
 
-#: src/gui/MovieWindow.ui:672
+#: src/gui/MovieWindow.ui:411
+msgid "Jump forward 10x the number of frames specified in \"jump size\" (r)"
+msgstr "Saltar para trás 10x o número de quadros especificado em \"tamanho do salto\" (r)"
+
+#: src/gui/MovieWindow.ui:416
 msgid "_Jump size:"
 msgstr "_Tamanho do salto:"
 
-#: src/gui/MovieWindow.ui:686
+#: src/gui/MovieWindow.ui:427
 msgid "Number of frames to jump when using << and >> buttons"
 msgstr "Número de quadros a saltar quando os botões << e >> são utilizados"
 
-#: src/gui/MovieWindow.ui:750
+#: src/gui/MovieWindow.ui:458
 msgid "Fit the image to the window"
 msgstr "Ajustar tamanho da imagem ao da janela"
 
-#: src/gui/MovieWindow.ui:764
+#: src/gui/MovieWindow.ui:466
 msgid "Make image smaller"
 msgstr "Diminuir tamanho da imagem"
 
-#: src/gui/MovieWindow.ui:791
+#: src/gui/MovieWindow.ui:480
 msgid "Make image larger"
 msgstr "Aumentar tamanho da imagem"
 
-#: src/gui/MovieWindow.ui:806
+#: src/gui/MovieWindow.ui:489
 msgid "Zoom to original size"
 msgstr "Exibir a imagem no tamanho original"
 
-#: src/gui/MultiDelogoApp.cpp:53
+#: src/gui/MultiDelogoApp.cpp:54
 msgid "Outputs application version and exits"
 msgstr "Exibe informação de versão e termina a aplicação"
 
-#: src/gui/MultiDelogoApp.cpp:54
+#: src/gui/MultiDelogoApp.cpp:55
 msgid "Outputs debugging information"
 msgstr "Exibe informações de depuração"
 
-#: src/gui/MultiDelogoApp.cpp:148
+#: src/gui/MultiDelogoApp.cpp:149
 msgid "Invalid data in file %1"
 msgstr "Dados inválidos no arquivo %1"
 
-#: src/gui/MultiDelogoApp.cpp:162
+#: src/gui/MultiDelogoApp.cpp:163
 msgid ""
 "There is already a project corresponding to movie %1. If you start a new "
 "project all your previous work will be lost."
@@ -625,58 +533,58 @@ msgstr ""
 "Já existe um projeto correspondente ao vídeo %1. Se você iniciar um novo "
 "projeto todo o trabalho anterior será perdido."
 
-#: src/gui/MultiDelogoApp.cpp:164
+#: src/gui/MultiDelogoApp.cpp:165
 msgid "_Continue existing project"
 msgstr "_Continuar projeto existente"
 
-#: src/gui/MultiDelogoApp.cpp:187
+#: src/gui/MultiDelogoApp.cpp:188
 msgid "File %1 not recognized as video or multi-delogo data"
 msgstr "Arquivo %1 não reconhecido como vídeo ou arquivo do multi-delogo"
 
-#: src/gui/MultiDelogoApp.cpp:202
+#: src/gui/MultiDelogoApp.cpp:203
 msgid ""
 "Movie file %1 in project could not be opened. Please select the movie file."
 msgstr ""
 "Arquivo de vídeo %1 no projeto não pôde ser aberto. Por falor selecione o "
 "vídeo."
 
-#: src/gui/MultiDelogoApp.cpp:274
+#: src/gui/MultiDelogoApp.cpp:265
 msgid "Movies"
 msgstr "Vídeos"
 
-#: src/gui/MultiDelogoApp.cpp:286
+#: src/gui/MultiDelogoApp.cpp:277
 msgid "Select video file"
 msgstr "Selecione arquivo de vídeo"
 
-#: src/gui/MultiDelogoApp.cpp:293
+#: src/gui/MultiDelogoApp.cpp:284
 msgid "Project files"
 msgstr "Projetos"
 
-#: src/gui/MultiDelogoApp.cpp:296
+#: src/gui/MultiDelogoApp.cpp:287
 msgid "Open project"
 msgstr "Abra um projeto"
 
-#: src/gui/MultiDelogoApp.cpp:308
+#: src/gui/MultiDelogoApp.cpp:299
 msgid "_Open"
 msgstr "_Abrir"
 
-#: src/gui/MultiDelogoApp.cpp:311
+#: src/gui/MultiDelogoApp.cpp:302
 msgid "All files"
 msgstr "Todos os arquivos"
 
-#: src/gui/ShiftFramesWindow.ui:29
+#: src/gui/ShiftFramesWindow.ui:28
 msgid "Shift starting frames"
 msgstr "Alterar quadros iniciais"
 
-#: src/gui/ShiftFramesWindow.ui:43
+#: src/gui/ShiftFramesWindow.ui:37
 msgid "S_hift"
 msgstr "_Ajustar"
 
-#: src/gui/ShiftFramesWindow.ui:116
+#: src/gui/ShiftFramesWindow.ui:91
 msgid "_End frame:"
 msgstr "Quadro _final:"
 
-#: src/gui/ShiftFramesWindow.ui:142
+#: src/gui/ShiftFramesWindow.ui:114
 msgid "_Amount:"
 msgstr "Q_uantidade:"
 
@@ -687,3 +595,80 @@ msgstr "Desfazer \"%1\""
 #: src/gui/UndoManager.cpp:116
 msgid "Redo \"%1\""
 msgstr "Refazer \"%1\""
+
+#~ msgid "_Select"
+#~ msgstr "_Selecionar"
+
+#~ msgid "Jump to next filter (v)"
+#~ msgstr "Ir para o próximo filtro (v)"
+
+#~ msgid "Jump to previous filter (c)"
+#~ msgstr "Ir para o filtro anterior (c)"
+
+#~ msgid "Remove the selected filter"
+#~ msgstr "Remover o filtro selecionado"
+
+#~ msgid "Create a new project"
+#~ msgstr "Criar um novo projeto"
+
+#~ msgid "New"
+#~ msgstr "Novo"
+
+#~ msgid "Open an existing project"
+#~ msgstr "Abrir um projeto existente"
+
+#~ msgid "Open"
+#~ msgstr "Abrir"
+
+#~ msgid "Save current project"
+#~ msgstr "Salvar projeto atual"
+
+#~ msgid "Save"
+#~ msgstr "Salvar"
+
+#~ msgid "Undo"
+#~ msgstr "Desfazer"
+
+#~ msgid "Redo"
+#~ msgstr "Refazer"
+
+#~ msgid ""
+#~ "Check to make the rectangle where the filter is applied to be displayed "
+#~ "(scrolling the frame image if necessary) when moving between filters"
+#~ msgstr ""
+#~ "Marque para fazer com que o retângulo onde o filtro é aplicado seja "
+#~ "exibido (rolando a imagem do quadro se necessário) ao mover entre filtros"
+
+#~ msgid "_Scroll to filter"
+#~ msgstr "_Rolar para filtro"
+
+#~ msgid "_Previous frame"
+#~ msgstr "_Quadro anterior"
+
+#~ msgid "Shows only the current frame"
+#~ msgstr "Exibe apenas o quadro atual"
+
+#~ msgid "_Don't display"
+#~ msgstr "_Não exibir"
+
+#~ msgid "Displays the whole previous frame"
+#~ msgstr "Exibe quadro anterior inteiro"
+
+#~ msgid "_Fit to window"
+#~ msgstr "Ajustar à _janela"
+
+#~ msgid ""
+#~ "Displays the previous frame using the same zoom and showing the same "
+#~ "region as the current frame"
+#~ msgstr ""
+#~ "Exibe o quadro anterior com o mesmo nível de zoom e exibindo a mesma "
+#~ "região do quadro atual"
+
+#~ msgid "_Same view"
+#~ msgstr "_Mesma visão"
+
+#~ msgid "Try to automatically find logos in the video"
+#~ msgstr "Tentar procurar logos automaticamente no vídeo"
+
+#~ msgid "Encode current project to a video with the filters applied"
+#~ msgstr "Converter o projeto atual para um vídeo com os filtros aplicados"

@@ -139,6 +139,16 @@ bool MovieWindow::on_key_press(guint keyval, guint keycode, Gdk::ModifierType st
     frame_navigator_->jump_step_frame(1);
     return true;
 
+  case GDK_KEY_Q:
+  case GDK_KEY_q:
+    frame_navigator_->bigjump_step_frame(-1);
+    return true;
+
+  case GDK_KEY_R:
+  case GDK_KEY_r:
+    frame_navigator_->bigjump_step_frame(1);
+    return true;
+
   case GDK_KEY_C:
   case GDK_KEY_c:
     coordinator_.on_previous_filter();

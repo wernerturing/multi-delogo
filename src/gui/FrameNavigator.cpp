@@ -93,6 +93,16 @@ void FrameNavigator::configure_navigation_bar(const Glib::RefPtr<Gtk::Builder>& 
     sigc::bind(sigc::mem_fun(*this, &FrameNavigator::jump_step_frame),
                1));
 
+  Gtk::Button* btn_prev_bigjump = builder->get_widget<Gtk::Button>("btn_prev_bigjump");
+  btn_prev_bigjump->signal_clicked().connect(
+    sigc::bind(sigc::mem_fun(*this, &FrameNavigator::bigjump_step_frame),
+               -1));
+
+  Gtk::Button* btn_next_bigjump = builder->get_widget<Gtk::Button>("btn_next_bigjump");
+  btn_next_bigjump->signal_clicked().connect(
+    sigc::bind(sigc::mem_fun(*this, &FrameNavigator::bigjump_step_frame),
+               1));
+
   Gtk::Label* lbl_number_of_frames = builder->get_widget<Gtk::Label>("lbl_number_of_frames");
   lbl_number_of_frames->set_text(Glib::ustring::compose("/ %1", number_of_frames_));
 
@@ -238,6 +248,12 @@ void FrameNavigator::single_step_frame(int direction)
 void FrameNavigator::jump_step_frame(int direction)
 {
   change_displayed_frame(frame_number_ + txt_jump_size_->get_value()*direction);
+}
+
+
+void FrameNavigator::bigjump_step_frame(int direction)
+{
+  jump_step_frame(direction * BIG_JUMP_FACTOR);
 }
 
 

@@ -34,6 +34,8 @@ Para navegar um único quadro para trás ou para frente, use os botões < e >, o
 
 Para saltar um número maior de quadros para trás ou para frente, use os botões << e >>, ou aperte **a** e **d**, respectivamente. Estes botões saltam o número de quadros especificado em **Tamanho do salto**, e você pode alterar o número de quadros conforme a necessidade.
 
+Para saltar um número ainda maior de quadros, use os botões <<< e >>, ou as teclas **q** e **r**. Estes botões saltam 10 vezes o número de quadros especificado em **Tamanho do salto**.
+
 Você também pode ir diretamente para um quadro digitando o número dele e apertando Enter.
 
 Para ajudar na identificação dos quadros onde o logo muda, a função **Quadro anterior** pode ser útil. Ela faz com que dois quadros sucessivos sejam exibidos simultaneamente. Há dois modos:

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<!-- Created with Cambalache 1.0.3 -->
+<!-- Created with Cambalache 1.2.0 -->
 <!--
 Copyright (C) 2018-2026 Werner Turing <werner.turing@protonmail.com>
 
@@ -350,6 +350,14 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                         <property name="hexpand">1</property>
                         <property name="spacing">8</property>
                         <child>
+                          <object class="GtkButton" id="btn_prev_bigjump">
+                            <property name="focusable">1</property>
+                            <property name="label">&lt;&lt;&lt;</property>
+                            <property name="receives-default">1</property>
+                            <property name="tooltip-text" translatable="yes">Jump back 10x number of frames specified in "jump size" (q)</property>
+                          </object>
+                        </child>
+                        <child>
                           <object class="GtkButton" id="btn_prev_jump">
                             <property name="focusable">1</property>
                             <property name="label">&lt;&lt;</property>
@@ -393,6 +401,14 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                             <property name="label">&gt;&gt;</property>
                             <property name="receives-default">1</property>
                             <property name="tooltip-text" translatable="yes">Jump forward the number of frames specified in "jump size" (f)</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="btn_next_bigjump">
+                            <property name="focusable">1</property>
+                            <property name="label">&gt;&gt;&gt;</property>
+                            <property name="receives-default">1</property>
+                            <property name="tooltip-text" translatable="yes">Jump forward 10x the number of frames specified in "jump size" (r)</property>
                           </object>
                         </child>
                         <child>

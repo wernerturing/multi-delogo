@@ -33,7 +33,7 @@ const std::string FilterData::HEADER_ = "MDLV1";
 
 
 FilterData::FilterData()
-  : jump_size_(500)
+  : jump_size_(50)
 {
 }
 

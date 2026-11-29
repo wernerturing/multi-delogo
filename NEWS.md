@@ -1,5 +1,8 @@
 ## Unreleased
 
+* Added big jumps, that move 10x the step size. Available as buttons
+  and with shortcuts 'q' and 'r'.
+
 * The project is now based on gtkmm 4.
 
 

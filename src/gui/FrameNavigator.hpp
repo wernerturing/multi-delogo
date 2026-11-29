@@ -42,6 +42,7 @@ namespace mdl {
     double get_fps() const;
     void single_step_frame(int direction);
     void jump_step_frame(int direction);
+    void bigjump_step_frame(int direction);
     void change_displayed_frame(int new_frame_number);
 
     int get_jump_size() const;
@@ -56,6 +57,8 @@ namespace mdl {
     type_signal_frame_changed signal_frame_changed();
 
   private:
+    const static int BIG_JUMP_FACTOR = 10;
+
     Gtk::Window& parent_window_;
 
     Glib::RefPtr<FrameProvider> frame_provider_;

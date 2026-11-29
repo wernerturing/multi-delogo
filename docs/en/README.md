@@ -34,6 +34,8 @@ To navigate a single frame backward or forward, use the < and > buttons, or pres
 
 To move a larger number of frames backward or forward, use the << and >> buttons, or the **a** and **d** keys, respectively. These buttons move by the number of frames specified in the **Jump size**, and you can change the jump size as needed.
 
+To move an ever larger number of frames, use the <<< and >>> buttons, or the **q** and **r** keys. These buttons move by 10 times the number of frames specified in the **Jump size**.
+
 You can also go directly to a frame by entering its number and pressing Enter.
 
 To help identify the frames at which the logo changes, the **Previous frame** function can be useful. This displays two consecutive frames at a time. There are two modes:
