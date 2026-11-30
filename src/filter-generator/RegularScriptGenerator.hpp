@@ -47,7 +47,7 @@ namespace fg {
                                                           bool no_audio);
 
     void generate_ffmpeg_script(std::ostream& out) const override;
-    int resulting_frames(int original_frames) const override;
+    int resulting_frames(int original_frames, double output_fps) const override;
 
   protected:
     const FilterList& filter_list_;

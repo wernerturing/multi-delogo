@@ -20,6 +20,8 @@
 #include <cerrno>
 #include <memory>
 #include <string>
+#include <sstream>
+#include <iomanip>
 #include <fstream>
 #include <regex>
 
@@ -80,6 +82,12 @@ void FFmpegExecutor::set_preset(const std::string& preset)
 }
 
 
+void FFmpegExecutor::set_fps(double fps)
+{
+  fps_ = fps;
+}
+
+
 void FFmpegExecutor::set_output_file(const std::string& output_file)
 {
   output_file_ = output_file;
@@ -97,7 +105,7 @@ void FFmpegExecutor::encode()
 
   generate_script(tmp_filter_file_);
 
-  total_frames_output_ = generator_->resulting_frames(total_frames_);
+  total_frames_output_ = generator_->resulting_frames(total_frames_, fps_);
 
   std::vector<std::string> cmd_line = get_ffmpeg_cmd_line(tmp_filter_file_);
 
@@ -158,7 +166,7 @@ std::vector<std::string> FFmpegExecutor::get_ffmpeg_cmd_line(const std::string& 
   cmd_line.push_back("-i"); cmd_line.push_back(input_file_);
   cmd_line.push_back("-/filter_complex"); cmd_line.push_back(filter_file);
 
-  cmd_line.push_back("-r"); cmd_line.push_back(generator_->fps_str());
+  cmd_line.push_back("-r"); cmd_line.push_back(get_fps_str(fps_));
 
   cmd_line.push_back("-map"); cmd_line.push_back("[out_v]");
   cmd_line.push_back("-c:v"); cmd_line.push_back(codec_name);
@@ -179,6 +187,17 @@ std::vector<std::string> FFmpegExecutor::get_ffmpeg_cmd_line(const std::string& 
   cmd_line.push_back(output_file_);
 
   return cmd_line;
+}
+
+
+std::string FFmpegExecutor::get_fps_str(double fps) const
+{
+  std::ostringstream ss;
+  ss.imbue(std::locale::classic());
+  ss << std::fixed << std::setprecision(2);
+  ss << fps;
+
+  return ss.str();
 }
 
 

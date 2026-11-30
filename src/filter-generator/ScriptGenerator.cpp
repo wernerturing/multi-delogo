@@ -30,30 +30,6 @@ ScriptGenerator::ScriptGenerator(double fps, bool no_audio)
   : fps_(fps)
   , no_audio_(no_audio)
 {
-  fps_str_ = make_fps_str(fps);
-}
-
-
-std::string ScriptGenerator::make_fps_str(double fps)
-{
-  std::ostringstream ss;
-  ss.imbue(std::locale::classic());
-  ss << std::fixed << std::setprecision(6);
-  ss << fps;
-
-  return ss.str();
-}
-
-
-double ScriptGenerator::fps()
-{
-  return fps_;
-}
-
-
-std::string ScriptGenerator::fps_str()
-{
-  return fps_str_;
 }
 
 

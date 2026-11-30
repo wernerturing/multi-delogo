@@ -3,6 +3,8 @@
 * Added big jumps, that move 10x the step size. Available as buttons
   and with shortcuts 'q' and 'r'.
 
+* It is now possible to specify the frame rate of the output video.
+
 * The project is now based on gtkmm 4.
 
 

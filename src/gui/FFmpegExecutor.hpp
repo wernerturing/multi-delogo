@@ -49,6 +49,7 @@ namespace mdl {
     void set_codec(Codec codec);
     void set_quality(int quality);
     void set_preset(const std::string& preset);
+    void set_fps(double fps);
     void set_output_file(const std::string& output_file);
 
     void encode();
@@ -75,6 +76,7 @@ namespace mdl {
     Codec codec_;
     int quality_;
     std::string preset_;
+    double fps_;
     std::string output_file_;
 
     std::string tmp_filter_file_;
@@ -89,6 +91,7 @@ namespace mdl {
     type_signal_progress signal_progress_;
     type_signal_finished signal_finished_;
 
+    std::string get_fps_str(double fps) const;
 
     bool is_mp4_output() const;
 

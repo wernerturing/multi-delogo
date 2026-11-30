@@ -47,6 +47,7 @@ public:
     ffmpeg.set_generator(fg::RegularScriptGenerator::create(filters, 1920, 1080, 25, std::nullopt, std::nullopt, false));
     ffmpeg.set_input_file("input.mp4");
     ffmpeg.set_output_file("output.mkv");
+    ffmpeg.set_fps(30);
   }
 
   void add_filter(int start_frame, fg::filter_ptr filter)
@@ -83,13 +84,14 @@ BOOST_AUTO_TEST_CASE(test_ffmpeg_command_line_h264)
   ffmpeg.set_codec(FFmpegExecutor::Codec::H264);
   ffmpeg.set_quality(20);
   ffmpeg.set_preset("medium");
+  ffmpeg.set_fps(29.97);
 
   std::vector<std::string> expected{
     "ffmpeg",
     "-y",
     "-i", "input.mp4",
     "-/filter_complex", "filters.ffm",
-    "-r", "25.000000",
+    "-r", "29.97",
     "-map", "[out_v]", "-c:v", "libx264", "-crf", "20",
     "-map", "[out_a]", "-c:a", "aac", "-b:a", "192k",
     "-preset", "medium",
@@ -104,13 +106,14 @@ BOOST_AUTO_TEST_CASE(test_ffmpeg_command_line_h265)
   ffmpeg.set_codec(FFmpegExecutor::Codec::H265);
   ffmpeg.set_quality(25);
   ffmpeg.set_preset("fast");
+  ffmpeg.set_fps(59.94);
 
   std::vector<std::string> expected{
     "ffmpeg",
     "-y",
     "-i", "input.mp4",
     "-/filter_complex", "filters.ffm",
-    "-r", "25.000000",
+    "-r", "59.94",
     "-map", "[out_v]", "-c:v", "libx265", "-crf", "25",
     "-map", "[out_a]", "-c:a", "aac", "-b:a", "192k",
     "-preset", "fast",
@@ -132,7 +135,7 @@ BOOST_AUTO_TEST_CASE(test_ffmpeg_command_line_mp4_output)
     "-y",
     "-i", "input.mp4",
     "-/filter_complex", "filters.ffm",
-    "-r", "25.000000",
+    "-r", "30.00",
     "-map", "[out_v]", "-c:v", "libx264", "-crf", "20",
     "-map", "[out_a]", "-c:a", "aac", "-b:a", "192k",
     "-preset", "medium",
@@ -155,7 +158,7 @@ BOOST_AUTO_TEST_CASE(test_ffmpeg_command_line_h265_without_audio)
     "-y",
     "-i", "input.mp4",
     "-/filter_complex", "filters.ffm",
-    "-r", "25.000000",
+    "-r", "30.00",
     "-map", "[out_v]", "-c:v", "libx265", "-crf", "25",
     "-preset", "fast",
     "output.mkv"};
@@ -173,13 +176,14 @@ BOOST_AUTO_TEST_CASE(fps_should_use_dot_as_decimal_separator_regardless_of_local
   ffmpeg.set_quality(28);
   ffmpeg.set_preset("medium");
   ffmpeg.set_generator(fg::RegularScriptGenerator::create(filters, 1920, 1080, 29.97, std::nullopt, std::nullopt, false));
+  ffmpeg.set_fps(29.97);
 
   std::vector<std::string> expected{
     "ffmpeg",
     "-y",
     "-i", "input.mp4",
     "-/filter_complex", "filters.ffm",
-    "-r", "29.970000",
+    "-r", "29.97",
     "-map", "[out_v]", "-c:v", "libx264", "-crf", "28",
     "-map", "[out_a]", "-c:a", "aac", "-b:a", "192k",
     "-preset", "medium",

@@ -218,6 +218,24 @@ BOOST_AUTO_TEST_CASE(should_calculate_number_of_frames_in_result)
   std::ostringstream out;
   g->generate_ffmpeg_script(out);
 
-  int result = g->resulting_frames(3000);
+  int result = g->resulting_frames(3000, 25);
   BOOST_TEST(result == 1600);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_consider_output_fps_when_calculatin_number_of_frames_in_result)
+{
+  FilterList list;
+  list.insert(1, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
+  list.insert(601, filter_ptr(new CutFilter()));
+  list.insert(1001, filter_ptr(new DrawboxFilter(20, 21, 22, 23)));
+  list.insert(2001, filter_ptr(new CutFilter()));
+  std::shared_ptr<ScriptGenerator> g = RegularScriptGenerator::create(list, 1280, 720, 60, std::nullopt, std::nullopt, false);
+
+  // Only works after the script has been generated
+  std::ostringstream out;
+  g->generate_ffmpeg_script(out);
+
+  int result = g->resulting_frames(3000, 30);
+  BOOST_TEST(result == 800);
 }

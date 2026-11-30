@@ -63,6 +63,7 @@ EncodeWindow::EncodeWindow(BaseObjectType* cobject,
   , txt_file_(nullptr)
   , txt_quality_(nullptr)
   , cmb_preset_(nullptr)
+  , txt_frame_rate_(nullptr)
   , chk_no_audio_(nullptr)
   , box_progress_(nullptr)
   , lbl_status_(nullptr)
@@ -104,6 +105,12 @@ void EncodeWindow::configure_widgets(const Glib::RefPtr<Gtk::Builder>& builder)
 
   Gtk::Box* box_quality = builder->get_widget<Gtk::Box>("box_quality");
   widgets_to_disable_.push_back(box_quality);
+
+  Gtk::Box* box_frame_rate = builder->get_widget<Gtk::Box>("box_frame_rate");
+  widgets_to_disable_.push_back(box_frame_rate);
+
+  txt_frame_rate_ = builder->get_widget<Gtk::SpinButton>("txt_frame_rate");
+  txt_frame_rate_->set_value(fps_);
 
   chk_scale_ = builder->get_widget<Gtk::CheckButton>("chk_scale");
   chk_scale_->signal_toggled().connect(sigc::mem_fun(*this, &EncodeWindow::on_scale_toggled));
@@ -179,12 +186,15 @@ void EncodeWindow::on_encode()
     return;
   }
 
+  double output_fps = txt_frame_rate_->get_value();
+
   Generator generator = get_generator();
   ffmpeg_.set_generator(generator);
   ffmpeg_.set_input_file(filter_data_->movie_file());
   ffmpeg_.set_codec(codec_);
   ffmpeg_.set_quality(txt_quality_->get_value_as_int());
   ffmpeg_.set_preset(cmb_preset_->get_active_text());
+  ffmpeg_.set_fps(output_fps);
   ffmpeg_.set_output_file(file);
 
   try {

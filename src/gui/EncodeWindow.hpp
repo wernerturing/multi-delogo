@@ -60,6 +60,8 @@ namespace mdl {
     Gtk::SpinButton* txt_quality_;
     Gtk::ComboBoxText* cmb_preset_;
 
+    Gtk::SpinButton* txt_frame_rate_;
+
     Gtk::CheckButton* chk_scale_;
     Gtk::SpinButton* txt_scale_width_;
     Gtk::SpinButton* txt_scale_height_;

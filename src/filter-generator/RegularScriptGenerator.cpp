@@ -185,12 +185,16 @@ void RegularScriptGenerator::generate_final_concat(std::ostream& out, int n_segm
 }
 
 
-int RegularScriptGenerator::resulting_frames(int original_frames) const
+int RegularScriptGenerator::resulting_frames(int original_frames, double output_fps) const
 {
   int cut_frames = std::accumulate(cuts_.begin(), cuts_.end(), 0,
     [original_frames](int sum, std::pair<int, maybe_int>& i) {
       return sum + (i.second.value_or(original_frames) - i.first);
     });
 
-  return original_frames - cut_frames;
+  int frames = original_frames - cut_frames;
+  if (output_fps != fps_) {
+    frames *= output_fps/fps_;
+  }
+  return frames;
 }
