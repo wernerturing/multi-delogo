@@ -58,7 +58,7 @@ namespace mdl {
 
     Gtk::Entry* txt_file_;
     Gtk::SpinButton* txt_quality_;
-    Gtk::ComboBoxText* cmb_preset_;
+    Gtk::DropDown* cmb_preset_;
 
     Gtk::SpinButton* txt_frame_rate_;
 
@@ -82,6 +82,8 @@ namespace mdl {
     void on_select_file();
     void on_codec(FFmpegExecutor::Codec codec);
     void on_scale_toggled();
+
+    std::string get_preset() const;
 
     void on_encode();
     void on_generate_script();

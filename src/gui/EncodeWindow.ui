@@ -153,18 +153,23 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
               </object>
             </child>
             <child>
-              <object class="GtkComboBoxText" id="cmb_preset">
-                <items>
-                  <item>ultrafast</item>
-                  <item>superfast</item>
-                  <item>veryfast</item>
-                  <item>faster</item>
-                  <item>fast</item>
-                  <item>medium</item>
-                  <item>slow</item>
-                  <item>slower</item>
-                  <item>veryslow</item>
-                </items>
+              <object class="GtkDropDown" id="cmb_preset">
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item>ultrafast</item>
+                      <item>superfast</item>
+                      <item>veryfast</item>
+                      <item>faster</item>
+                      <item>fast</item>
+                      <item>medium</item>
+                      <item>slow</item>
+                      <item>slower</item>
+                      <item>veryslow</item>
+                    </items>
+                  </object>
+                </property>
+                <property name="selected">5</property>
               </object>
             </child>
           </object>

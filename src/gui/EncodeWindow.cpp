@@ -100,8 +100,7 @@ void EncodeWindow::configure_widgets(const Glib::RefPtr<Gtk::Builder>& builder)
   widgets_to_disable_.push_back(box_codec);
 
   txt_quality_ = builder->get_widget<Gtk::SpinButton>("txt_quality");
-  cmb_preset_ = builder->get_widget<Gtk::ComboBoxText>("cmb_preset");
-  cmb_preset_->set_active_text("medium");
+  cmb_preset_ = builder->get_widget<Gtk::DropDown>("cmb_preset");
 
   Gtk::Box* box_quality = builder->get_widget<Gtk::Box>("box_quality");
   widgets_to_disable_.push_back(box_quality);
@@ -179,6 +178,13 @@ void EncodeWindow::on_scale_toggled()
 }
 
 
+std::string EncodeWindow::get_preset() const
+{
+  auto item = std::dynamic_pointer_cast<Gtk::StringObject>(cmb_preset_->get_selected_item());
+  return item->get_string();
+}
+
+
 void EncodeWindow::on_encode()
 {
   std::string file = txt_file_->get_text();
@@ -193,7 +199,7 @@ void EncodeWindow::on_encode()
   ffmpeg_.set_input_file(filter_data_->movie_file());
   ffmpeg_.set_codec(codec_);
   ffmpeg_.set_quality(txt_quality_->get_value_as_int());
-  ffmpeg_.set_preset(cmb_preset_->get_active_text());
+  ffmpeg_.set_preset(get_preset());
   ffmpeg_.set_fps(output_fps);
   ffmpeg_.set_output_file(file);
 
@@ -246,7 +252,7 @@ void EncodeWindow::on_show_cmd_line()
   ffmpeg_.set_generator(get_generator());
   ffmpeg_.set_input_file(filter_data_->movie_file());
   ffmpeg_.set_codec(codec_);
-  ffmpeg_.set_preset(cmb_preset_->get_active_text());
+  ffmpeg_.set_preset(get_preset());
   ffmpeg_.set_quality(txt_quality_->get_value_as_int());
   ffmpeg_.set_output_file(txt_file_->get_text());
 
