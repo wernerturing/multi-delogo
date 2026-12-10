@@ -1,4 +1,4 @@
-## Unreleased
+## 2.7.0
 
 * Added big jumps, that move 10x the step size. Available as buttons
   and with shortcuts 'q' and 'r'.
