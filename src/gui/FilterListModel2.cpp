@@ -1,0 +1,100 @@
+/*
+ * Copyright (C) 2018-2026 Werner Turing <werner.turing@protonmail.com>
+ *
+ * This file is part of multi-delogo.
+ *
+ * multi-delogo is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * multi-delogo is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
+ */
+#include <utility>
+#include <stdexcept>
+
+#include <glibmm/object.h>
+
+#include "filter-generator/Filters.hpp"
+#include "filter-generator/FilterList.hpp"
+
+#include "common/Exceptions.hpp"
+
+#include "FilterListModel2.hpp"
+
+
+using namespace mdl;
+
+
+FilterEntry::FilterEntry(int start_frame, fg::filter_ptr filter)
+  : start_frame_(start_frame),
+    filter_(filter)
+{
+}
+
+
+int FilterEntry::start_frame() const
+{
+  return start_frame_;
+}
+
+
+fg::filter_ptr FilterEntry::filter() const
+{
+  return filter_;
+}
+
+
+std::string FilterEntry::filter_name() const
+{
+  return filter_->name();
+}
+
+
+FilterListModel2::FilterListModel2(fg::FilterList& filter_list)
+  : Glib::ObjectBase(typeid(FilterListModel2))
+  , Gio::ListModel()
+  , filter_list_(filter_list)
+{
+}
+
+
+FilterListModel2::~FilterListModel2()
+{
+}
+
+
+Glib::RefPtr<FilterListModel2> FilterListModel2::create(fg::FilterList& filter_list)
+{
+  return Glib::make_refptr_for_instance<FilterListModel2>(new FilterListModel2(filter_list));
+}
+
+
+GType FilterListModel2::get_item_type_vfunc()
+{
+  return FilterEntry::get_type();
+}
+
+
+guint FilterListModel2::get_n_items_vfunc()
+{
+  return filter_list_.size();
+}
+
+
+gpointer FilterListModel2::get_item_vfunc(guint position)
+{
+  auto maybe_filter = filter_list_.get_by_position(position);
+  if (!maybe_filter) {
+    return nullptr;
+  }
+
+  auto entry = new FilterEntry(maybe_filter->first, maybe_filter->second);
+  return entry->gobj();
+}
