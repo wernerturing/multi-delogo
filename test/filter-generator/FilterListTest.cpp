@@ -185,7 +185,7 @@ BOOST_AUTO_TEST_CASE(change_start_frame_should_do_nothing_if_item_does_not_exist
 }
 
 
-BOOST_AUTO_TEST_CASE(get_by_frame_returning_an_item)
+BOOST_AUTO_TEST_CASE(get_by_start_frame_returning_an_item)
 {
   FilterList list;
   list.insert(101, filter_ptr(new NullFilter()));
@@ -197,7 +197,7 @@ BOOST_AUTO_TEST_CASE(get_by_frame_returning_an_item)
 }
 
 
-BOOST_AUTO_TEST_CASE(get_by_frame_returning_none)
+BOOST_AUTO_TEST_CASE(get_by_start_frame_returning_none)
 {
   FilterList list;
   list.insert(101, filter_ptr(new NullFilter()));
@@ -274,6 +274,53 @@ BOOST_AUTO_TEST_CASE(get_position_for_non_existing)
   list.insert(201, filter_ptr(new NullFilter()));
 
   BOOST_CHECK_EQUAL(list.get_position(100), -1);
+}
+
+
+BOOST_AUTO_TEST_CASE(iter_for_frame_returns_filter_applied_to_that_frame)
+{
+  FilterList list;
+  list.insert(101, filter_ptr(new NullFilter()));
+  list.insert(401, filter_ptr(new NullFilter()));
+  list.insert(251, filter_ptr(new NullFilter()));
+  list.insert(651, filter_ptr(new NullFilter()));
+
+  auto iter30 = list.iter_for_frame(30);
+  BOOST_CHECK(iter30 == list.end());
+
+  auto iter251 = list.iter_for_frame(251);
+  BOOST_CHECK_EQUAL(iter251->first, 251);
+
+  auto iter252 = list.get_filter_for_frame(252);
+  BOOST_CHECK_EQUAL(iter252->first, 251);
+
+  auto iter430 = list.get_filter_for_frame(430);
+  BOOST_CHECK_EQUAL(iter430->first, 401);
+
+  auto iter1000 = list.get_filter_for_frame(1000);
+  BOOST_CHECK_EQUAL(iter1000->first, 651);
+}
+
+
+BOOST_AUTO_TEST_CASE(iter_for_frame_on_empty_list)
+{
+  FilterList list;
+
+  auto iter250 = list.iter_for_frame(250);
+  BOOST_CHECK(iter250 == list.end());
+}
+
+
+BOOST_AUTO_TEST_CASE(iter_for_frame_on_list_with_one_element)
+{
+  FilterList list;
+  list.insert(101, filter_ptr(new NullFilter()));
+
+  auto iter50 = list.iter_for_frame(50);
+  BOOST_CHECK(iter50 == list.end());
+
+  auto iter150 = list.get_filter_for_frame(150);
+  BOOST_CHECK_EQUAL(iter150->first, 101);
 }
 
 
