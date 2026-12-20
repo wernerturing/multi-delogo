@@ -76,6 +76,42 @@ Glib::RefPtr<FilterListModel2> FilterListModel2::create(fg::FilterList& filter_l
 }
 
 
+Glib::RefPtr<const FilterEntry> FilterListModel2::get_by_start_frame(int start_frame) const
+{
+  auto filter = filter_list_.get_by_start_frame(start_frame);
+  if (!filter) {
+    return nullptr;
+  }
+
+  return Glib::make_refptr_for_instance<FilterEntry>(new FilterEntry(filter->first, filter->second));
+}
+
+
+Glib::RefPtr<const FilterEntry> FilterListModel2::get_for_frame(int frame) const
+{
+  auto filter = filter_list_.get_filter_for_frame(frame);
+  if (!filter) {
+    return nullptr;
+  }
+
+  return Glib::make_refptr_for_instance<FilterEntry>(new FilterEntry(filter->first, filter->second));
+}
+
+
+gint FilterListModel2::get_start_frame_of_next_filter(int current_frame) const
+{
+  auto current_filter_iter = filter_list_.iter_for_frame(current_frame);
+  auto next_filter_iter = current_filter_iter == filter_list_.end()
+    ? filter_list_.begin()
+    : ++current_filter_iter;
+  if (next_filter_iter == filter_list_.end()) {
+    return -1;
+  }
+
+  return next_filter_iter->first;
+}
+
+
 GType FilterListModel2::get_item_type_vfunc()
 {
   return FilterEntry::get_type();

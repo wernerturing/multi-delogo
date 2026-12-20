@@ -57,6 +57,10 @@ namespace mdl {
   public:
     static Glib::RefPtr<FilterListModel2> create(fg::FilterList& filter_list);
 
+    Glib::RefPtr<const FilterEntry> get_by_start_frame(int start_frame) const;
+    Glib::RefPtr<const FilterEntry> get_for_frame(int frame) const;
+    gint get_start_frame_of_next_filter(int current_frame) const;
+
   protected:
     GType get_item_type_vfunc() override;
     guint get_n_items_vfunc() override;
