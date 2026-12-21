@@ -169,8 +169,7 @@ BOOST_AUTO_TEST_CASE(test_ffmpeg_command_line_h265_without_audio)
 
 BOOST_AUTO_TEST_CASE(fps_should_use_dot_as_decimal_separator_regardless_of_locale)
 {
-  char* previous_locale = setlocale(LC_NUMERIC, nullptr);
-  setlocale(LC_NUMERIC, "pt_BR.UTF-8");
+  SET_CUSTOM_LOCALE;
 
   ffmpeg.set_codec(FFmpegExecutor::Codec::H264);
   ffmpeg.set_quality(28);
@@ -191,7 +190,7 @@ BOOST_AUTO_TEST_CASE(fps_should_use_dot_as_decimal_separator_regardless_of_local
   BOOST_TEST(get_ffmpeg_cmd_line() == expected,
              boost::test_tools::per_element());
 
-  setlocale(LC_NUMERIC, previous_locale);
+  RESTORE_LOCALE;
 }
 
 

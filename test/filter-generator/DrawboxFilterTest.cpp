@@ -84,7 +84,7 @@ BOOST_AUTO_TEST_CASE(test_load_with_invalid_parameter)
 
 BOOST_AUTO_TEST_CASE(test_save_str)
 {
-  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+  SET_CUSTOM_LOCALE;
 
   fg::DrawboxFilter filter(10, 15, 1000, 20);
 
@@ -92,13 +92,13 @@ BOOST_AUTO_TEST_CASE(test_save_str)
 
   BOOST_CHECK_EQUAL(serialized, "drawbox;10;15;1000;20");
 
-  std::locale::global(previous_locale);
+  RESTORE_LOCALE;
 }
 
 
 BOOST_AUTO_TEST_CASE(test_ffmpeg_str)
 {
-  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+  SET_CUSTOM_LOCALE;
 
   fg::DrawboxFilter filter(50, 60, 1500, 30);
 
@@ -106,7 +106,7 @@ BOOST_AUTO_TEST_CASE(test_ffmpeg_str)
 
   BOOST_CHECK_EQUAL(ffmpeg, "drawbox=x=50:y=60:w=1500:h=30:c=black:t=fill");
 
-  std::locale::global(previous_locale);
+  RESTORE_LOCALE;
 }
 
 

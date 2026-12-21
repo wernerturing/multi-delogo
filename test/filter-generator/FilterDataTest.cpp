@@ -181,7 +181,7 @@ BOOST_AUTO_TEST_CASE(should_fail_if_some_filter_is_invalid)
 
 BOOST_AUTO_TEST_CASE(test_save)
 {
-  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+  SET_CUSTOM_LOCALE;
 
   FilterData filters;
   filters.set_movie_file("/home/user/videos/test.mp4");
@@ -200,5 +200,5 @@ BOOST_AUTO_TEST_CASE(test_save)
     "25100;delogo;9;8;7;6\n";
   BOOST_CHECK_EQUAL(out.str(), expected);
 
-  std::locale::global(previous_locale);
+  RESTORE_LOCALE;
 }

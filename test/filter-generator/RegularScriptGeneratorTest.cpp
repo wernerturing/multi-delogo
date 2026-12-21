@@ -38,7 +38,7 @@ using namespace fg;
 
 BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script)
 {
-  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+  SET_CUSTOM_LOCALE;
 
   FilterList list;
   list.insert(1, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
@@ -68,13 +68,13 @@ BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script)
     "[vs0][as0][vs1][as1][vs2][as2][vs3][as3][vs4][as4][vs5][as5]concat=n=6:v=1:a=1[out_v][out_a]";
   BOOST_CHECK_EQUAL(out.str(), expected);
 
-  std::locale::global(previous_locale);
+  RESTORE_LOCALE;
 }
 
 
 BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script_with_scaling)
 {
-  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+  SET_CUSTOM_LOCALE;
 
   FilterList list;
   list.insert(1, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
@@ -92,7 +92,7 @@ BOOST_AUTO_TEST_CASE(should_generate_ffmpeg_script_with_scaling)
     "[vs0][as0][vs1][as1]concat=n=2:v=1:a=1[out_v][out_a]";
   BOOST_CHECK_EQUAL(out.str(), expected);
 
-  std::locale::global(previous_locale);
+  RESTORE_LOCALE;
 }
 
 
@@ -186,7 +186,7 @@ BOOST_AUTO_TEST_CASE(should_work_for_a_one_filter_list)
 
 BOOST_AUTO_TEST_CASE(fps_should_use_dot_as_decimal_separator_regardless_of_locale)
 {
-  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+  SET_CUSTOM_LOCALE;
 
   FilterList list;
   list.insert(1, filter_ptr(new DelogoFilter(10, 11, 12, 13)));
@@ -201,7 +201,7 @@ BOOST_AUTO_TEST_CASE(fps_should_use_dot_as_decimal_separator_regardless_of_local
     "[vs0][as0]concat=n=1:v=1:a=1[out_v][out_a]";
   BOOST_CHECK_EQUAL(out.str(), expected);
 
-  std::locale::global(previous_locale);
+  RESTORE_LOCALE;
 }
 
 

@@ -19,6 +19,8 @@
 #ifndef TEST_HELPERS_H
 #define TEST_HELPERS_H
 
+#include <locale>
+
 #include <boost/version.hpp>
 
 #if BOOST_VERSION >= 106400
@@ -58,5 +60,25 @@ namespace fg {
 BOOST_TEST_DONT_PRINT_LOG_VALUE(fg::FilterType)
 
 #endif
+
+class CommaDecimalSeparator : public std::numpunct<char>
+{
+protected:
+  char do_decimal_point() const override {
+    return ',';
+  }
+
+  char do_thousands_sep() const override {
+    return '.';
+  }
+
+  std::string do_grouping() const override {
+    return "\3";
+  }
+};
+
+#define SET_CUSTOM_LOCALE auto previous_locale = std::locale::global(std::locale(std::locale::classic(), new CommaDecimalSeparator()))
+#define RESTORE_LOCALE std::locale::global(previous_locale)
+
 
 #endif // TEST_HELPERS_H

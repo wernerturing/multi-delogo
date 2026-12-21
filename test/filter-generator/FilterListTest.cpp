@@ -427,7 +427,7 @@ BOOST_AUTO_TEST_CASE(should_fail_for_invalid_filter)
 
 BOOST_AUTO_TEST_CASE(should_save_the_list)
 {
-  auto previous_locale = std::locale::global(std::locale("pt_BR.UTF-8"));
+  SET_CUSTOM_LOCALE;
 
   FilterList list;
   list.insert(1, filter_ptr(new DelogoFilter(1, 2, 3, 4)));
@@ -445,5 +445,5 @@ BOOST_AUTO_TEST_CASE(should_save_the_list)
     "1501;none;\n";
   BOOST_CHECK_EQUAL(out.str(), expected);
 
-  std::locale::global(previous_locale);
+  RESTORE_LOCALE;
 }
