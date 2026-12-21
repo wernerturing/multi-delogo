@@ -47,6 +47,7 @@ public:
 BOOST_GLOBAL_FIXTURE(GtkInitialization);
 
 
+#define MAX_SAVED_CALLS 10
 class FilterModelFixture
 {
 public:
@@ -63,17 +64,19 @@ public:
 
   void items_changed_callback(guint position, guint removed, guint added)
   {
-    received_position = position;
-    received_removed = removed;
-    received_added = added;
+    received_position[items_changed_calls] = position;
+    received_removed[items_changed_calls] = removed;
+    received_added[items_changed_calls] = added;
+    ++items_changed_calls;
   }
 
   fg::FilterList list;
   Glib::RefPtr<mdl::FilterListModel2> model;
 
-  guint received_position = 0;
-  guint received_removed = 0;
-  guint received_added = 0;
+  guint items_changed_calls = 0;
+  guint received_position[MAX_SAVED_CALLS];
+  guint received_removed[MAX_SAVED_CALLS];
+  guint received_added[MAX_SAVED_CALLS];
 };
 BOOST_FIXTURE_TEST_SUITE(filterlist_model, FilterModelFixture)
 
@@ -200,9 +203,10 @@ BOOST_AUTO_TEST_CASE(test_insert)
   BOOST_CHECK_EQUAL(list.size(), 4);
   BOOST_CHECK_EQUAL(list.get_by_position(2)->first, 151);
 
-  BOOST_CHECK_EQUAL(received_position, 2);
-  BOOST_CHECK_EQUAL(received_removed, 0);
-  BOOST_CHECK_EQUAL(received_added, 1);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 2);
+  BOOST_CHECK_EQUAL(received_removed[0], 0);
+  BOOST_CHECK_EQUAL(received_added[0], 1);
 }
 
 
@@ -223,9 +227,10 @@ BOOST_AUTO_TEST_CASE(test_remove_filter)
   BOOST_CHECK_EQUAL(list.get_by_position(0)->first, 1);
   BOOST_CHECK_EQUAL(list.get_by_position(1)->first, 201);
 
-  BOOST_CHECK_EQUAL(received_position, 1);
-  BOOST_CHECK_EQUAL(received_removed, 1);
-  BOOST_CHECK_EQUAL(received_added, 0);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 1);
+  BOOST_CHECK_EQUAL(received_removed[0], 1);
+  BOOST_CHECK_EQUAL(received_added[0], 0);
 }
 
 
@@ -235,75 +240,89 @@ BOOST_AUTO_TEST_CASE(test_remove_nonexisting_filter)
 
   BOOST_CHECK_EQUAL(list.size(), 3);
 
-  BOOST_CHECK_EQUAL(received_position, 0);
-  BOOST_CHECK_EQUAL(received_removed, 0);
-  BOOST_CHECK_EQUAL(received_added, 0);
-}
-
-
-/*
-BOOST_AUTO_TEST_CASE(should_change_start_frame)
-{
-  auto iter_before = model->children()[1].get_iter();
-  auto path_before = model->get_path(iter_before);
-
-  auto row = *iter_before;
-  row[model->columns.start_frame] = 301;
-  auto iter_after = model->children()[1].get_iter();
-
-  BOOST_TEST(list.size() == 3);
-  BOOST_TEST(list.get_by_start_frame(301)->second->type() == fg::FilterType::NO_OP);
-  BOOST_TEST(iter_before.get_stamp() != iter_after.get_stamp()); // iters become invalid
-
-  BOOST_TEST(deleted_paths == std::vector<Gtk::TreeModel::Path>{path_before},
-             boost::test_tools::per_element());
-  auto changed_row = *saved_iter;
-  BOOST_TEST(changed_row[model->columns.start_frame] == 301);
-}
-
-
-BOOST_AUTO_TEST_CASE(should_change_start_frame_overwriting_existing_filter)
-{
-  auto iter_before = model->children()[1].get_iter();
-  auto path_before = model->get_path(iter_before);
-  auto path_overwritten = model->get_path(model->children()[2].get_iter());
-
-  auto row = *iter_before;
-  row[model->columns.start_frame] = 201;
-  auto iter_after = model->children()[1].get_iter();
-
-  BOOST_TEST(list.size() == 2);
-  BOOST_TEST(list.get_by_start_frame(201)->second->type() == fg::FilterType::NO_OP);
-  BOOST_TEST(iter_before.get_stamp() != iter_after.get_stamp()); // iters become invalid
-
-  std::vector<Gtk::TreeModel::Path> expected_deleted{path_overwritten, path_before};
-  BOOST_TEST(deleted_paths == expected_deleted,
-             boost::test_tools::per_element());
-  auto changed_row = *saved_iter;
-  BOOST_TEST(changed_row[model->columns.start_frame] == 201);
+  BOOST_CHECK_EQUAL(items_changed_calls, 0);
 }
 
 
 BOOST_AUTO_TEST_CASE(should_allow_changing_the_filter)
 {
-  auto row = model->children()[1];
-  auto iter_before = row.get_iter();
-
   auto new_filter = fg::filter_ptr(new fg::DrawboxFilter(10, 10, 10, 10));
-  row[model->columns.filter] = new_filter;
-  auto iter_after = model->children()[1].get_iter();
+  model->change_filter(101, new_filter);
 
   BOOST_CHECK_EQUAL(list.size(), 3);
   BOOST_CHECK_EQUAL(list.get_by_start_frame(101)->second->type(), fg::FilterType::DRAWBOX);
-  BOOST_CHECK_EQUAL(iter_before.get_stamp(),
-                    iter_after.get_stamp()); // iters remain valid
 
-  auto changed_row = *saved_iter;
-  fg::filter_ptr changed_filter = changed_row[model->columns.filter];
-  BOOST_CHECK_EQUAL(changed_filter, new_filter);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 1);
+  BOOST_CHECK_EQUAL(received_removed[0], 1);
+  BOOST_CHECK_EQUAL(received_added[0], 1);
 }
 
 
+BOOST_AUTO_TEST_CASE(should_ignore_attempt_to_change_nonexisting_filter)
+{
+  auto new_filter = fg::filter_ptr(new fg::DrawboxFilter(10, 10, 10, 10));
+  model->change_filter(102, new_filter);
+
+  BOOST_CHECK_EQUAL(list.size(), 3);
+  BOOST_CHECK_EQUAL(list.get_by_start_frame(101)->second->type(), fg::FilterType::NO_OP);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 0);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_change_start_frame)
+{
+  model->change_start_frame(101, 301);
+
+  BOOST_TEST(list.size() == 3);
+  BOOST_TEST(list.get_by_start_frame(301)->second->type() == fg::FilterType::NO_OP);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 2);
+
+  BOOST_CHECK_EQUAL(received_position[0], 1);
+  BOOST_CHECK_EQUAL(received_removed[0], 1);
+  BOOST_CHECK_EQUAL(received_added[0], 0);
+
+  BOOST_CHECK_EQUAL(received_position[1], 2);
+  BOOST_CHECK_EQUAL(received_removed[1], 0);
+  BOOST_CHECK_EQUAL(received_added[1], 1);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_change_start_frame_overwriting_existing_filter)
+{
+  model->change_start_frame(101, 201);
+
+  BOOST_TEST(list.size() == 2);
+  BOOST_TEST(list.get_by_start_frame(201)->second->type() == fg::FilterType::NO_OP);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 2);
+
+  BOOST_CHECK_EQUAL(received_position[0], 1);
+  BOOST_CHECK_EQUAL(received_removed[0], 1);
+  BOOST_CHECK_EQUAL(received_added[0], 0);
+
+  BOOST_CHECK_EQUAL(received_position[1], 1);
+  BOOST_CHECK_EQUAL(received_removed[1], 1);
+  BOOST_CHECK_EQUAL(received_added[1], 1);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_ignore_attempt_to_change_start_frame_of_nonexisting_filter)
+{
+  model->change_start_frame(100, 301);
+
+  BOOST_TEST(list.size() == 3);
+  BOOST_TEST(list.get_by_start_frame(1)->second->type() == fg::FilterType::DELOGO);
+  BOOST_TEST(list.get_by_start_frame(101)->second->type() == fg::FilterType::NO_OP);
+  BOOST_TEST(list.get_by_start_frame(201)->second->type() == fg::FilterType::DRAWBOX);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 0);
+}
+
+
+/*
 void test_start_frame_and_x(const Glib::RefPtr<mdl::FilterListModel>& model, int start_frame, int x)
 {
   BOOST_TEST_CONTEXT("x = " << x) {

@@ -136,6 +136,36 @@ void FilterListModel2::remove(int start_frame)
 }
 
 
+void FilterListModel2::change_filter(int start_frame, fg::filter_ptr filter)
+{
+  gint position = filter_list_.get_position(start_frame);
+  if (position == -1) {
+    return;
+  }
+
+  filter_list_.insert(start_frame, filter);
+  items_changed(position, 1, 1);
+}
+
+
+void FilterListModel2::change_start_frame(int old_start_frame, int new_start_frame)
+{
+  gint old_position = filter_list_.get_position(old_start_frame);
+  if (old_position == -1) {
+    return;
+  }
+
+  auto maybe_replaced = filter_list_.get_by_start_frame(new_start_frame);
+  bool replaced = maybe_replaced.has_value();
+
+  filter_list_.change_start_frame(old_start_frame, new_start_frame);
+  gint new_position = filter_list_.get_position(new_start_frame);
+
+  items_changed(old_position, 1, 0);
+  items_changed(new_position, replaced ? 1 : 0, 1);
+}
+
+
 GType FilterListModel2::get_item_type_vfunc()
 {
   return FilterEntry::get_type();

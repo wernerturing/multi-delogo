@@ -63,6 +63,8 @@ namespace mdl {
 
     void insert(int start_frame, fg::filter_ptr filter);
     void remove(int start_frame);
+    void change_filter(int start_frame, fg::filter_ptr filter);
+    void change_start_frame(int old_start_frame, int new_start_frame);
 
   protected:
     GType get_item_type_vfunc() override;
