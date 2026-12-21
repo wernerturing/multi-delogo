@@ -58,31 +58,22 @@ public:
 
     model = mdl::FilterListModel2::create(list);
 
-    //model->signal_row_inserted().connect(sigc::mem_fun(*this, &FilterModelFixture::test_inserted_or_changed_signal_callback));
-    //model->signal_row_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::test_inserted_or_changed_signal_callback));
-    //model->signal_row_deleted().connect(sigc::mem_fun(*this, &FilterModelFixture::test_deleted_signal_callback));
+    model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
   }
 
-
-  /*
-  void test_inserted_or_changed_signal_callback(const Gtk::TreeModel::Path& path, const Gtk::TreeModel::iterator& iter)
+  void items_changed_callback(guint position, guint removed, guint added)
   {
-    saved_iter = iter;
+    received_position = position;
+    received_removed = removed;
+    received_added = added;
   }
-
-
-  void test_deleted_signal_callback(const Gtk::TreeModel::Path& path)
-  {
-    deleted_paths.push_back(path);
-  }
-  */
-
 
   fg::FilterList list;
   Glib::RefPtr<mdl::FilterListModel2> model;
 
-  //Gtk::TreeModel::iterator saved_iter;
-  //std::vector<Gtk::TreeModel::Path> deleted_paths;
+  guint received_position = 0;
+  guint received_removed = 0;
+  guint received_added = 0;
 };
 BOOST_FIXTURE_TEST_SUITE(filterlist_model, FilterModelFixture)
 
@@ -201,23 +192,17 @@ BOOST_AUTO_TEST_CASE(test_get_start_frame_of_next_filter_empty_model)
   BOOST_CHECK_EQUAL(frame, -1);
 }
 
-/*
+
 BOOST_AUTO_TEST_CASE(test_insert)
 {
-  auto iter_from_before_insert = model->children().begin();
-  auto returned_iter = model->insert(151, fg::filter_ptr(new fg::DelogoFilter(10, 20, 30, 40)));
-  auto iter_from_after_insert = model->children().begin();
+  model->insert(151, fg::filter_ptr(new fg::DelogoFilter(10, 20, 30, 40)));
 
   BOOST_CHECK_EQUAL(list.size(), 4);
   BOOST_CHECK_EQUAL(list.get_by_position(2)->first, 151);
-  BOOST_CHECK_NE(iter_from_before_insert.get_stamp(),
-                 iter_from_after_insert.get_stamp()); // iters become invalid
 
-  auto inserted_row = *saved_iter;
-  BOOST_CHECK_EQUAL(inserted_row[model->columns.start_frame], 151);
-
-  auto inserted_row_from_returned_iter = *returned_iter;
-  BOOST_CHECK_EQUAL(inserted_row_from_returned_iter[model->columns.start_frame], 151);
+  BOOST_CHECK_EQUAL(received_position, 2);
+  BOOST_CHECK_EQUAL(received_removed, 0);
+  BOOST_CHECK_EQUAL(received_added, 1);
 }
 
 
@@ -230,24 +215,33 @@ BOOST_AUTO_TEST_CASE(test_insert_for_row_that_already_exists)
 }
 
 
-BOOST_AUTO_TEST_CASE(test_delete_row)
+BOOST_AUTO_TEST_CASE(test_remove_filter)
 {
-  auto iter_before = model->children()[1].get_iter();
-  auto path_before = model->get_path(iter_before);
-  model->remove(iter_before);
-  auto iter_after = model->children().begin();
+  model->remove(101);
 
   BOOST_CHECK_EQUAL(list.size(), 2);
   BOOST_CHECK_EQUAL(list.get_by_position(0)->first, 1);
   BOOST_CHECK_EQUAL(list.get_by_position(1)->first, 201);
 
-  BOOST_TEST(deleted_paths == std::vector<Gtk::TreeModel::Path>{path_before},
-             boost::test_tools::per_element());
-  BOOST_CHECK_NE(iter_before.get_stamp(),
-                 iter_after.get_stamp()); // iters become invalid
+  BOOST_CHECK_EQUAL(received_position, 1);
+  BOOST_CHECK_EQUAL(received_removed, 1);
+  BOOST_CHECK_EQUAL(received_added, 0);
 }
 
 
+BOOST_AUTO_TEST_CASE(test_remove_nonexisting_filter)
+{
+  model->remove(111);
+
+  BOOST_CHECK_EQUAL(list.size(), 3);
+
+  BOOST_CHECK_EQUAL(received_position, 0);
+  BOOST_CHECK_EQUAL(received_removed, 0);
+  BOOST_CHECK_EQUAL(received_added, 0);
+}
+
+
+/*
 BOOST_AUTO_TEST_CASE(should_change_start_frame)
 {
   auto iter_before = model->children()[1].get_iter();

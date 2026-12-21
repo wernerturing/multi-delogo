@@ -112,6 +112,30 @@ gint FilterListModel2::get_start_frame_of_next_filter(int current_frame) const
 }
 
 
+void FilterListModel2::insert(int start_frame, fg::filter_ptr filter)
+{
+  if (filter_list_.get_by_start_frame(start_frame)) {
+    throw DuplicateRowException();
+  }
+
+  filter_list_.insert(start_frame, filter);
+  gint position = filter_list_.get_position(start_frame);
+  items_changed(position, 0, 1);
+}
+
+
+void FilterListModel2::remove(int start_frame)
+{
+  gint position = filter_list_.get_position(start_frame);
+  if (position == -1) {
+    return;
+  }
+
+  filter_list_.remove(start_frame);
+  items_changed(position, 1, 0);
+}
+
+
 GType FilterListModel2::get_item_type_vfunc()
 {
   return FilterEntry::get_type();
