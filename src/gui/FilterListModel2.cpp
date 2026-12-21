@@ -18,6 +18,8 @@
  */
 #include <utility>
 #include <stdexcept>
+#include <vector>
+#include <algorithm>
 
 #include <glibmm/object.h>
 
@@ -163,6 +165,45 @@ void FilterListModel2::change_start_frame(int old_start_frame, int new_start_fra
 
   items_changed(old_position, 1, 0);
   items_changed(new_position, replaced ? 1 : 0, 1);
+}
+
+
+std::pair<int, int> FilterListModel2::shift_frames(int start, int end, int amount)
+{
+  auto start_iter = filter_list_.iter_for_frame(start);
+  if (start_iter == filter_list_.end()) {
+    start_iter = filter_list_.begin();
+  }
+  if (start_iter != filter_list_.end() && start_iter->first < start) {
+    ++start_iter;
+  }
+
+  auto end_iter = filter_list_.iter_for_frame(end);
+  if (end_iter == filter_list_.end()) {
+    return std::make_pair(0, 0);
+  }
+
+  int actual_start_frame = start_iter->first;
+  int actual_end_frame = end_iter->first;
+  if (actual_start_frame > actual_end_frame) {
+    return std::make_pair(0, 0);
+  }
+
+  std::vector<int> start_frames;
+  for (auto i = start_iter; i != std::next(end_iter); ++i) {
+    start_frames.push_back(i->first);
+  }
+
+  if (amount > 0) {
+    std::reverse(start_frames.begin(), start_frames.end());
+  }
+
+  for (auto i = start_frames.begin(); i != start_frames.end(); ++i) {
+    int original_start_frame = *i;
+    change_start_frame(original_start_frame, original_start_frame + amount);
+  }
+
+  return std::make_pair(actual_start_frame, actual_end_frame);
 }
 
 

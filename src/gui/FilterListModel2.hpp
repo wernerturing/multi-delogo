@@ -66,6 +66,8 @@ namespace mdl {
     void change_filter(int start_frame, fg::filter_ptr filter);
     void change_start_frame(int old_start_frame, int new_start_frame);
 
+    std::pair<int, int> shift_frames(int start, int end, int amount);
+
   protected:
     GType get_item_type_vfunc() override;
     guint get_n_items_vfunc() override;

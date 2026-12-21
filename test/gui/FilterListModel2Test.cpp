@@ -322,17 +322,17 @@ BOOST_AUTO_TEST_CASE(should_ignore_attempt_to_change_start_frame_of_nonexisting_
 }
 
 
-/*
-void test_start_frame_and_x(const Glib::RefPtr<mdl::FilterListModel>& model, int start_frame, int x)
+void test_start_frame_and_x(const Glib::RefPtr<mdl::FilterListModel2>& model, int start_frame, int x)
 {
   BOOST_TEST_CONTEXT("x = " << x) {
-    auto iter = model->get_by_start_frame(start_frame);
-    BOOST_REQUIRE(iter);
-    fg::filter_ptr filter = (*iter)[model->columns.filter];
+    auto entry = model->get_by_start_frame(start_frame);
+    BOOST_REQUIRE(entry);
+    fg::filter_ptr filter = entry->filter();
     std::shared_ptr<fg::DelogoFilter> delogo = std::dynamic_pointer_cast<fg::DelogoFilter>(filter);
     BOOST_CHECK_EQUAL(delogo->x(), x);
   }
 }
+
 
 BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards)
 {
@@ -340,24 +340,29 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards)
   for (int i = 0; i <= 9; ++i) {
     list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
   }
-  Glib::RefPtr<mdl::FilterListModel> model = mdl::FilterListModel::create(list);
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
 
   std::pair<int, int> frames = model->shift_frames(300, 611, -1);
 
   BOOST_CHECK_EQUAL(frames.first, 301);
   BOOST_CHECK_EQUAL(frames.second, 601);
 
-  BOOST_CHECK_EQUAL(model->children().size(), 10);
-  for (int i = 0; i <= 2; ++i) {
-    test_start_frame_and_x(model, 100*i + 1, i);
-  }
-  for (int i = 3; i <= 6; ++i) {
-    test_start_frame_and_x(model, 100*i, i);
-  }
-  for (int i = 7; i <= 9; ++i) {
-    test_start_frame_and_x(model, 100*i + 1, i);
-  }
+  BOOST_CHECK_EQUAL(model->get_n_items(), 10);
+  test_start_frame_and_x(model, 1, 0);
+  test_start_frame_and_x(model, 101, 1);
+  test_start_frame_and_x(model, 201, 2);
+  test_start_frame_and_x(model, 300, 3);
+  test_start_frame_and_x(model, 400, 4);
+  test_start_frame_and_x(model, 500, 5);
+  test_start_frame_and_x(model, 600, 6);
+  test_start_frame_and_x(model, 701, 7);
+  test_start_frame_and_x(model, 801, 8);
+  test_start_frame_and_x(model, 901, 9);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 8);
 }
+
 
 BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards)
 {
@@ -365,20 +370,240 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards)
   for (int i = 0; i <= 9; ++i) {
     list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
   }
-  Glib::RefPtr<mdl::FilterListModel> model = mdl::FilterListModel::create(list);
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
 
   std::pair<int, int> frames = model->shift_frames(700, 1100, 1);
 
   BOOST_CHECK_EQUAL(frames.first, 701);
   BOOST_CHECK_EQUAL(frames.second, 901);
 
-  BOOST_CHECK_EQUAL(model->children().size(), 10);
-  for (int i = 0; i <= 6; ++i) {
-    test_start_frame_and_x(model, 100*i + 1, i);
-  }
-  for (int i = 7; i <= 9; ++i) {
-    test_start_frame_and_x(model, 100*i + 2, i);
-  }
+  BOOST_CHECK_EQUAL(model->get_n_items(), 10);
+  test_start_frame_and_x(model, 1, 0);
+  test_start_frame_and_x(model, 101, 1);
+  test_start_frame_and_x(model, 201, 2);
+  test_start_frame_and_x(model, 301, 3);
+  test_start_frame_and_x(model, 401, 4);
+  test_start_frame_and_x(model, 501, 5);
+  test_start_frame_and_x(model, 601, 6);
+  test_start_frame_and_x(model, 702, 7);
+  test_start_frame_and_x(model, 802, 8);
+  test_start_frame_and_x(model, 902, 9);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 6);
 }
-*/
+
+
+BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards_before_first_filter)
+{
+  fg::FilterList list;
+  for (int i = 1; i <= 3; ++i) {
+    list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
+  }
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(50, 201, -1);
+
+  BOOST_CHECK_EQUAL(frames.first, 101);
+  BOOST_CHECK_EQUAL(frames.second, 201);
+
+  BOOST_CHECK_EQUAL(model->get_n_items(), 3);
+  test_start_frame_and_x(model, 100, 1);
+  test_start_frame_and_x(model, 200, 2);
+  test_start_frame_and_x(model, 301, 3);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 4);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards_before_first_filter)
+{
+  fg::FilterList list;
+  for (int i = 1; i <= 3; ++i) {
+    list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
+  }
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(40, 205, 10);
+
+  BOOST_CHECK_EQUAL(frames.first, 101);
+  BOOST_CHECK_EQUAL(frames.second, 201);
+
+  BOOST_CHECK_EQUAL(model->get_n_items(), 3);
+  test_start_frame_and_x(model, 111, 1);
+  test_start_frame_and_x(model, 211, 2);
+  test_start_frame_and_x(model, 301, 3);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 4);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards_replacing)
+{
+  fg::FilterList list;
+  for (int i = 0; i <= 5; ++i) {
+    list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
+  }
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(201, 401, -100);
+
+  BOOST_CHECK_EQUAL(frames.first, 201);
+  BOOST_CHECK_EQUAL(frames.second, 401);
+
+  BOOST_CHECK_EQUAL(model->get_n_items(), 5);
+  test_start_frame_and_x(model, 1, 0);
+  test_start_frame_and_x(model, 101, 2);
+  test_start_frame_and_x(model, 201, 3);
+  test_start_frame_and_x(model, 301, 4);
+  test_start_frame_and_x(model, 501, 5);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 6);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards_replacing)
+{
+  fg::FilterList list;
+  for (int i = 0; i <= 5; ++i) {
+    list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
+  }
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(101, 301, 100);
+
+  BOOST_CHECK_EQUAL(frames.first, 101);
+  BOOST_CHECK_EQUAL(frames.second, 301);
+
+  BOOST_CHECK_EQUAL(model->get_n_items(), 5);
+  test_start_frame_and_x(model, 1, 0);
+  test_start_frame_and_x(model, 201, 1);
+  test_start_frame_and_x(model, 301, 2);
+  test_start_frame_and_x(model, 401, 3);
+  test_start_frame_and_x(model, 501, 5);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 6);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards_overlapping)
+{
+  fg::FilterList list;
+  for (int i = 0; i <= 6; ++i) {
+    list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
+  }
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(201, 501, -150);
+
+  BOOST_CHECK_EQUAL(frames.first, 201);
+  BOOST_CHECK_EQUAL(frames.second, 501);
+
+  BOOST_CHECK_EQUAL(model->get_n_items(), 7);
+  test_start_frame_and_x(model, 1, 0);
+  test_start_frame_and_x(model, 101, 1);
+  test_start_frame_and_x(model, 51, 2);
+  test_start_frame_and_x(model, 151, 3);
+  test_start_frame_and_x(model, 251, 4);
+  test_start_frame_and_x(model, 351, 5);
+  test_start_frame_and_x(model, 601, 6);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 8);
+}
+
+
+BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards_overlapping)
+{
+  fg::FilterList list;
+  for (int i = 0; i <= 6; ++i) {
+    list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
+  }
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(101, 401, 150);
+
+  BOOST_CHECK_EQUAL(frames.first, 101);
+  BOOST_CHECK_EQUAL(frames.second, 401);
+
+  BOOST_CHECK_EQUAL(model->get_n_items(), 7);
+  test_start_frame_and_x(model, 1, 0);
+  test_start_frame_and_x(model, 251, 1);
+  test_start_frame_and_x(model, 351, 2);
+  test_start_frame_and_x(model, 451, 3);
+  test_start_frame_and_x(model, 551, 4);
+  test_start_frame_and_x(model, 501, 5);
+  test_start_frame_and_x(model, 601, 6);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 8);
+}
+
+
+BOOST_AUTO_TEST_CASE(shift_should_do_nothing_for_empty_list)
+{
+  fg::FilterList list;
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(101, 401, 50);
+
+  BOOST_CHECK_EQUAL(frames.first, 0);
+  BOOST_CHECK_EQUAL(frames.second, 0);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 0);
+}
+
+
+BOOST_AUTO_TEST_CASE(shift_should_do_nothing_if_no_frames_start_in_range)
+{
+  fg::FilterList list;
+  for (int i = 0; i <= 3; ++i) {
+    list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
+  }
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(102, 200, 10);
+
+  BOOST_CHECK_EQUAL(frames.first, 0);
+  BOOST_CHECK_EQUAL(frames.second, 0);
+
+  BOOST_CHECK_EQUAL(model->get_n_items(), 4);
+  test_start_frame_and_x(model, 1, 0);
+  test_start_frame_and_x(model, 101, 1);
+  test_start_frame_and_x(model, 201, 2);
+  test_start_frame_and_x(model, 301, 3);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 0);
+}
+
+
+BOOST_AUTO_TEST_CASE(shift_should_do_nothing_for_0_0)
+{
+  fg::FilterList list;
+  for (int i = 0; i <= 3; ++i) {
+    list.insert(100*i + 1, fg::filter_ptr(new fg::DelogoFilter(i, i, i, i)));
+  }
+  Glib::RefPtr<mdl::FilterListModel2> model = mdl::FilterListModel2::create(list);
+  model->signal_items_changed().connect(sigc::mem_fun(*this, &FilterModelFixture::items_changed_callback));
+
+  std::pair<int, int> frames = model->shift_frames(0, 0, -10);
+
+  BOOST_CHECK_EQUAL(frames.first, 0);
+  BOOST_CHECK_EQUAL(frames.second, 0);
+
+  BOOST_CHECK_EQUAL(model->get_n_items(), 4);
+  test_start_frame_and_x(model, 1, 0);
+  test_start_frame_and_x(model, 101, 1);
+  test_start_frame_and_x(model, 201, 2);
+  test_start_frame_and_x(model, 301, 3);
+
+  BOOST_CHECK_EQUAL(items_changed_calls, 0);
+}
+
 BOOST_AUTO_TEST_SUITE_END()
