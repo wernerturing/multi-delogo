@@ -26,7 +26,6 @@ multi_delogo_SOURCES = main.cpp \
                        FrameNavigator.cpp \
                        FrameNavigatorUtil.cpp \
                        FilterListModel.cpp \
-                       FilterListModel2.cpp \
                        FilterPanels.cpp \
                        FilterPanelFactory.cpp \
                        FilterType.cpp \
@@ -55,7 +54,6 @@ noinst_HEADERS = common/Exceptions.hpp \
                  FrameNavigator.hpp \
                  FrameNavigatorUtil.hpp \
                  FilterListModel.hpp \
-                 FilterListModel2.hpp \
                  FilterPanels.hpp \
                  FilterPanelFactory.hpp \
                  FilterType.hpp \

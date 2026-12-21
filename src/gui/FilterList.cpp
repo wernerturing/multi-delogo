@@ -39,9 +39,9 @@ FilterList::FilterList(BaseObjectType* cobject,
   , current_panel_(nullptr)
 {
   view_ = builder->get_widget<Gtk::TreeView>("filter_view");
-  view_->set_model(model_);
-  view_->append_column(_("Start frame"), model_->columns.start_frame);
-  view_->append_column(_("Filter"), model_->columns.filter_name);
+  //view_->set_model(model_);
+  //view_->append_column(_("Start frame"), model_->columns.start_frame);
+  //view_->append_column(_("Filter"), model_->columns.filter_name);
 
   configure_buttons(builder);
 
@@ -101,7 +101,8 @@ Gtk::TreeModel::iterator FilterList::get_selected() const
 
 void FilterList::scroll_to_row(const Gtk::TreeModel::iterator& iter)
 {
-  view_->scroll_to_row(model_->get_path(iter));
+  // FIXME
+  //view_->scroll_to_row(model_->get_path(iter));
 }
 
 
@@ -126,8 +127,9 @@ fg::FilterType FilterList::get_selected_type() const
 
 void FilterList::refresh_list()
 {
-  view_->unset_model();
-  view_->set_model(model_);
+  // FIXME
+  //view_->unset_model();
+  //view_->set_model(model_);
 }
 
 
@@ -173,7 +175,8 @@ void FilterList::on_selection_changed()
   if (iter) {
     btn_remove_filter_->set_sensitive(true);
     auto row = *iter;
-    signal_selection_changed_.emit(row[model_->columns.start_frame]);
+    // FIXME
+    //signal_selection_changed_.emit(row[model_->columns.start_frame]);
   } else {
     btn_remove_filter_->set_sensitive(false);
   }

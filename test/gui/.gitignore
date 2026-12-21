@@ -18,7 +18,6 @@
 ETRProgressBarTest
 FFmpegExecutorTest
 FilterListModelTest
-FilterListModel2Test
 FilterPanelFactoryTest
 FrameNavigatorUtilTest
 SelectionRectTest

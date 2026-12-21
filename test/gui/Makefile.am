@@ -28,7 +28,6 @@ LDADD =  ../../src/filter-generator/libfilter-generator.a \
 check_PROGRAMS = ETRProgressBarTest \
                  FFmpegExecutorTest \
                  FilterListModelTest \
-                 FilterListModel2Test \
                  FilterPanelFactoryTest \
                  FrameNavigatorUtilTest \
                  SelectionRectTest \
@@ -43,9 +42,6 @@ FFmpegExecutorTest_SOURCES = FFmpegExecutorTest.cpp \
 
 FilterListModelTest_SOURCES = FilterListModelTest.cpp \
                               ../../src/gui/FilterListModel.cpp
-
-FilterListModel2Test_SOURCES = FilterListModel2Test.cpp \
-                               ../../src/gui/FilterListModel2.cpp
 
 FilterPanelFactoryTest_SOURCES = FilterPanelFactoryTest.cpp \
                                  ../../src/gui/FilterPanels.cpp \

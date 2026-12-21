@@ -23,26 +23,32 @@
 #include <exception>
 
 #include <glibmm/object.h>
-#include <gtkmm/treemodel.h>
-#include <gtkmm/treemodelcolumn.h>
+#include <giomm/listmodel.h>
 
 #include "filter-generator/Filters.hpp"
 #include "filter-generator/FilterList.hpp"
 
 
 namespace mdl {
-  class FilterListColumns : public Gtk::TreeModel::ColumnRecord
+  class FilterEntry : public Glib::Object
   {
-  public:
-    Gtk::TreeModelColumn<int> start_frame;
-    Gtk::TreeModelColumn<fg::filter_ptr> filter;
-    Gtk::TreeModelColumn<Glib::ustring> filter_name;
+  protected:
+    FilterEntry(int start_frame, fg::filter_ptr filter);
 
-    FilterListColumns();
+  public:
+    int start_frame() const;
+    fg::filter_ptr filter() const;
+    std::string filter_name() const;
+
+  private:
+    int start_frame_;
+    fg::filter_ptr filter_;
+
+    friend class FilterListModel;
   };
 
 
-  class FilterListModel : public Gtk::TreeModel, public Glib::Object
+  class FilterListModel : public Gio::ListModel, public Glib::Object
   {
   protected:
     FilterListModel(fg::FilterList& filter_list);
@@ -51,49 +57,24 @@ namespace mdl {
   public:
     static Glib::RefPtr<FilterListModel> create(fg::FilterList& filter_list);
 
-    iterator get_for_frame(int frame);
-    iterator get_by_start_frame(int start_frame);
+    Glib::RefPtr<const FilterEntry> get_by_start_frame(int start_frame) const;
+    Glib::RefPtr<const FilterEntry> get_for_frame(int frame) const;
+    gint get_start_frame_of_next_filter(int current_frame) const;
 
-    iterator insert(int start_frame, fg::filter_ptr filter);
-    void remove(const iterator& iter);
+    void insert(int start_frame, fg::filter_ptr filter);
+    void remove(int start_frame);
+    void change_filter(int start_frame, fg::filter_ptr filter);
+    void change_start_frame(int old_start_frame, int new_start_frame);
 
     std::pair<int, int> shift_frames(int start, int end, int amount);
 
-    static FilterListColumns columns;
-
   protected:
-    Gtk::TreeModel::Flags get_flags_vfunc() const override;
-
-    int get_n_columns_vfunc() const override;
-    GType get_column_type_vfunc(int index) const override;
-
-    bool iter_next_vfunc(const iterator& iter, iterator& iter_next) const override;
-    bool iter_children_vfunc(const iterator& parent, iterator& iter) const override;
-    bool iter_has_child_vfunc(const const_iterator& iter) const override;
-    int iter_n_children_vfunc(const const_iterator& iter) const override;
-    int iter_n_root_children_vfunc() const override;
-    bool iter_nth_child_vfunc(const iterator& parent, int n, iterator& iter) const override;
-    bool iter_nth_root_child_vfunc(int n, iterator& iter) const override;
-    bool iter_parent_vfunc(const iterator& child, iterator& iter) const override;
-
-    Path get_path_vfunc(const const_iterator& iter) const override;
-    bool get_iter_vfunc(const Path& path, iterator& iter) const override;
-
-    void get_value_vfunc(const const_iterator& iter, int column, Glib::ValueBase& value) const override;
-
-    void set_value_impl(const iterator& iter, int column, const Glib::ValueBase& value) override;
-    void set_value_start_frame(const iterator& iter, const Glib::ValueBase& value);
-    void set_value_filter(const iterator& iter, const Glib::ValueBase& value);
-
+    GType get_item_type_vfunc() override;
+    guint get_n_items_vfunc() override;
+    gpointer get_item_vfunc(guint position) override;
 
   private:
     fg::FilterList& filter_list_;
-    int stamp_;
-
-    int get_position(const const_iterator& iter) const;
-    fg::FilterList::maybe_type get_filter_by_iter(const const_iterator& iter) const;
-    iterator create_iter(int position) const;
-    bool check_iter_validity(const const_iterator& iter) const;
   };
 }
 
