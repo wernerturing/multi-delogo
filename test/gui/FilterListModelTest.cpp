@@ -98,8 +98,10 @@ BOOST_AUTO_TEST_CASE(test_get_typed_object_existing)
   auto entry = model->get_typed_object<mdl::FilterEntry>(1);
   BOOST_REQUIRE(entry);
   BOOST_CHECK_EQUAL(entry->start_frame(), 101);
+  BOOST_CHECK_EQUAL(entry->property_start_frame(), 101);
   BOOST_CHECK_EQUAL(entry->filter()->type(), fg::FilterType::NO_OP);
   BOOST_CHECK_EQUAL(entry->filter()->name(), "none");
+  BOOST_CHECK_EQUAL(entry->property_filter_name(), "none");
 }
 
 

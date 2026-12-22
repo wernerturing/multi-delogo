@@ -23,6 +23,7 @@
 #include <exception>
 
 #include <glibmm/object.h>
+#include <glibmm/property.h>
 #include <giomm/listmodel.h>
 
 #include "filter-generator/Filters.hpp"
@@ -40,9 +41,14 @@ namespace mdl {
     fg::filter_ptr filter() const;
     std::string filter_name() const;
 
+    Glib::PropertyProxy_ReadOnly<int> property_start_frame() const;
+    Glib::PropertyProxy_ReadOnly<Glib::ustring> property_filter_name() const;
+
   private:
-    int start_frame_;
     fg::filter_ptr filter_;
+
+    Glib::Property<int> property_start_frame_;
+    Glib::Property<Glib::ustring> property_filter_name_;
 
     friend class FilterListModel;
   };

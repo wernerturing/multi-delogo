@@ -35,15 +35,17 @@ using namespace mdl;
 
 
 FilterEntry::FilterEntry(int start_frame, fg::filter_ptr filter)
-  : start_frame_(start_frame),
-    filter_(filter)
+  : Glib::ObjectBase("FilterEntry")
+  , filter_(filter)
+  , property_start_frame_(*this, "start_frame", start_frame)
+  , property_filter_name_(*this, "filter_name", filter->name())
 {
 }
 
 
 int FilterEntry::start_frame() const
 {
-  return start_frame_;
+  return property_start_frame().get_value();
 }
 
 
@@ -55,7 +57,19 @@ fg::filter_ptr FilterEntry::filter() const
 
 std::string FilterEntry::filter_name() const
 {
-  return filter_->name();
+  return property_filter_name().get_value();
+}
+
+
+Glib::PropertyProxy_ReadOnly<int> FilterEntry::property_start_frame() const
+{
+  return property_start_frame_.get_proxy();
+}
+
+
+Glib::PropertyProxy_ReadOnly<Glib::ustring> FilterEntry::property_filter_name()  const
+{
+  return property_filter_name_.get_proxy();
 }
 
 
