@@ -48,6 +48,8 @@ namespace mdl {
                     bool verbose);
     ~FindLogosWindow();
 
+    typedef sigc::signal<void()> type_signal_started;
+    type_signal_started signal_started();
     typedef sigc::signal<void()> type_signal_dismissed;
     type_signal_dismissed signal_dismissed();
 
@@ -75,6 +77,7 @@ namespace mdl {
     Glib::Dispatcher finder_progress_dispatcher_;
     Glib::Dispatcher finder_finished_dispatcher_;
 
+    type_signal_started signal_started_;
     type_signal_dismissed signal_dismissed_;
 
 

@@ -174,8 +174,8 @@ void Coordinator::on_frame_changed(int new_frame)
   auto entry = filter_model_->get_for_frame(new_frame);
 
   if (entry && entry->start_frame() == new_frame) {
-    // FIXME
-    //select_row(entry);
+    guint pos = filter_model_->get_position(entry->start_frame());
+    select_row(pos);
   } else {
     unselect_rows();
   }
@@ -188,12 +188,11 @@ void Coordinator::on_frame_changed(int new_frame)
 
 void Coordinator::select_row(guint position)
 {
-  // FIXME
   on_filter_selected_.block();
-  //filter_list_->select(iter);
+  filter_list_->select(position);
   on_filter_selected_.block(false);
 
-  //filter_list_->scroll_to_row(iter);
+  filter_list_->scroll_to_row(position);
 }
 
 
@@ -388,9 +387,9 @@ void Coordinator::on_start_frame_changed(int start_frame)
   }
 
   fg::filter_ptr previous_filter;
-  auto previous_filter_iter = filter_model_->get_by_start_frame(start_frame);
-  if (previous_filter_iter) {
-    previous_filter = previous_filter_iter->filter();
+  auto previous_filter_entry = filter_model_->get_by_start_frame(start_frame);
+  if (previous_filter_entry) {
+    previous_filter = previous_filter_entry->filter();
   }
 
   edit_action_ptr action = edit_action_ptr(new ChangeStartFrameAction(current_filter_start_frame_, start_frame, previous_filter));
@@ -432,12 +431,11 @@ void Coordinator::create_new_filter_panel()
 
 void Coordinator::on_remove_filter()
 {
-  // FIXME
-  //auto iter = filter_list_->get_selected();
-  //fg::filter_ptr filter = (*iter)[filter_model_->columns.filter];
+  auto entry = filter_list_->get_selected();
+  auto filter = entry->filter();
 
-  //edit_action_ptr remove_action = edit_action_ptr(new RemoveFilterAction(current_frame_, filter));
-  //undo_manager_.execute_action(remove_action);
+  edit_action_ptr remove_action = edit_action_ptr(new RemoveFilterAction(current_frame_, filter));
+  undo_manager_.execute_action(remove_action);
 }
 
 

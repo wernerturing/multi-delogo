@@ -158,9 +158,14 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
                     <property name="min-content-width">200</property>
                     <child>
                       <object class="GtkColumnView" id="filter_view">
+                        <property name="model">
+                          <object class="GtkSingleSelection">
+                            <property name="autoselect">False</property>
+                            <property name="can-unselect">True</property>
+                          </object>
+                        </property>
                         <child>
                           <object class="GtkColumnViewColumn">
-                            <property name="title" translatable="yes">Start frame</property>
                             <property name="factory">
                               <object class="GtkBuilderListItemFactory">
                                 <property name="bytes"><![CDATA[
@@ -186,12 +191,12 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
 ]]></property>
                               </object>
                             </property>
+                            <property name="title" translatable="yes">Start frame</property>
                           </object>
                         </child>
                         <child>
                           <object class="GtkColumnViewColumn">
                             <property name="expand">True</property>
-                            <property name="title" translatable="yes">Filter</property>
                             <property name="factory">
                               <object class="GtkBuilderListItemFactory">
                                 <property name="bytes"><![CDATA[
@@ -217,6 +222,7 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
 ]]></property>
                               </object>
                             </property>
+                            <property name="title" translatable="yes">Filter</property>
                           </object>
                         </child>
                       </object>
