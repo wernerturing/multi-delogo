@@ -82,6 +82,8 @@ namespace mdl {
 
   private:
     fg::FilterList& filter_list_;
+
+    bool change_start_frame_without_notification(int old_start_frame, int new_start_frame);
   };
 }
 

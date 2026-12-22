@@ -287,15 +287,10 @@ BOOST_AUTO_TEST_CASE(should_change_start_frame)
   BOOST_TEST(list.size() == 3);
   BOOST_TEST(list.get_by_start_frame(301)->second->type() == fg::FilterType::NO_OP);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 2);
-
-  BOOST_CHECK_EQUAL(received_position[0], 1);
-  BOOST_CHECK_EQUAL(received_removed[0], 1);
-  BOOST_CHECK_EQUAL(received_added[0], 0);
-
-  BOOST_CHECK_EQUAL(received_position[1], 2);
-  BOOST_CHECK_EQUAL(received_removed[1], 0);
-  BOOST_CHECK_EQUAL(received_added[1], 1);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 3);
+  BOOST_CHECK_EQUAL(received_added[0], 3);
 }
 
 
@@ -306,15 +301,10 @@ BOOST_AUTO_TEST_CASE(should_change_start_frame_overwriting_existing_filter)
   BOOST_TEST(list.size() == 2);
   BOOST_TEST(list.get_by_start_frame(201)->second->type() == fg::FilterType::NO_OP);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 2);
-
-  BOOST_CHECK_EQUAL(received_position[0], 1);
-  BOOST_CHECK_EQUAL(received_removed[0], 1);
-  BOOST_CHECK_EQUAL(received_added[0], 0);
-
-  BOOST_CHECK_EQUAL(received_position[1], 1);
-  BOOST_CHECK_EQUAL(received_removed[1], 1);
-  BOOST_CHECK_EQUAL(received_added[1], 1);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 3);
+  BOOST_CHECK_EQUAL(received_added[0], 2);
 }
 
 
@@ -369,7 +359,10 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards)
   test_start_frame_and_x(model, 801, 8);
   test_start_frame_and_x(model, 901, 9);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 8);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 10);
+  BOOST_CHECK_EQUAL(received_added[0], 10);
 }
 
 
@@ -399,7 +392,10 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards)
   test_start_frame_and_x(model, 802, 8);
   test_start_frame_and_x(model, 902, 9);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 6);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 10);
+  BOOST_CHECK_EQUAL(received_added[0], 10);
 }
 
 
@@ -422,7 +418,10 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards_before_first_filter)
   test_start_frame_and_x(model, 200, 2);
   test_start_frame_and_x(model, 301, 3);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 4);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 3);
+  BOOST_CHECK_EQUAL(received_added[0], 3);
 }
 
 
@@ -445,7 +444,10 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards_before_first_filter)
   test_start_frame_and_x(model, 211, 2);
   test_start_frame_and_x(model, 301, 3);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 4);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 3);
+  BOOST_CHECK_EQUAL(received_added[0], 3);
 }
 
 
@@ -470,7 +472,10 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards_replacing)
   test_start_frame_and_x(model, 301, 4);
   test_start_frame_and_x(model, 501, 5);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 6);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 6);
+  BOOST_CHECK_EQUAL(received_added[0], 5);
 }
 
 
@@ -495,7 +500,10 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards_replacing)
   test_start_frame_and_x(model, 401, 3);
   test_start_frame_and_x(model, 501, 5);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 6);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 6);
+  BOOST_CHECK_EQUAL(received_added[0], 5);
 }
 
 
@@ -522,7 +530,10 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_backwards_overlapping)
   test_start_frame_and_x(model, 351, 5);
   test_start_frame_and_x(model, 601, 6);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 8);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 7);
+  BOOST_CHECK_EQUAL(received_added[0], 7);
 }
 
 
@@ -549,7 +560,10 @@ BOOST_AUTO_TEST_CASE(should_shift_start_frames_forwards_overlapping)
   test_start_frame_and_x(model, 501, 5);
   test_start_frame_and_x(model, 601, 6);
 
-  BOOST_CHECK_EQUAL(items_changed_calls, 8);
+  BOOST_CHECK_EQUAL(items_changed_calls, 1);
+  BOOST_CHECK_EQUAL(received_position[0], 0);
+  BOOST_CHECK_EQUAL(received_removed[0], 7);
+  BOOST_CHECK_EQUAL(received_added[0], 7);
 }
 
 

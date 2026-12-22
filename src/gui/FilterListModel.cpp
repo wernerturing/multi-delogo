@@ -172,19 +172,27 @@ void FilterListModel::change_filter(int start_frame, fg::filter_ptr filter)
 
 void FilterListModel::change_start_frame(int old_start_frame, int new_start_frame)
 {
+  int old_size = filter_list_.size();
+
+  if (change_start_frame_without_notification(old_start_frame, new_start_frame)) {
+    // Causing the whole list to be read again is inefficient, but an
+    // attempt to notify the removal of the old item and inclusion
+    // (or replacement) of the new position caused a segfault deep
+    // inside Gtk.
+    items_changed(0, old_size, filter_list_.size());
+  }
+}
+
+
+bool FilterListModel::change_start_frame_without_notification(int old_start_frame, int new_start_frame)
+{
   gint old_position = filter_list_.get_position(old_start_frame);
   if (old_position == -1) {
-    return;
+    return false;
   }
 
-  auto maybe_replaced = filter_list_.get_by_start_frame(new_start_frame);
-  bool replaced = maybe_replaced.has_value();
-
   filter_list_.change_start_frame(old_start_frame, new_start_frame);
-  gint new_position = filter_list_.get_position(new_start_frame);
-
-  items_changed(old_position, 1, 0);
-  items_changed(new_position, replaced ? 1 : 0, 1);
+  return true;
 }
 
 
@@ -209,6 +217,8 @@ std::pair<int, int> FilterListModel::shift_frames(int start, int end, int amount
     return std::make_pair(0, 0);
   }
 
+  int old_size = filter_list_.size();
+
   std::vector<int> start_frames;
   for (auto i = start_iter; i != std::next(end_iter); ++i) {
     start_frames.push_back(i->first);
@@ -220,8 +230,11 @@ std::pair<int, int> FilterListModel::shift_frames(int start, int end, int amount
 
   for (auto i = start_frames.begin(); i != start_frames.end(); ++i) {
     int original_start_frame = *i;
-    change_start_frame(original_start_frame, original_start_frame + amount);
+    change_start_frame_without_notification(original_start_frame, original_start_frame + amount);
   }
+
+  // Could be improved to only notify the range that was changed
+  items_changed(0, old_size, filter_list_.size());
 
   return std::make_pair(actual_start_frame, actual_end_frame);
 }
