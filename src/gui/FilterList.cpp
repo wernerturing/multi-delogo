@@ -38,17 +38,16 @@ FilterList::FilterList(BaseObjectType* cobject,
   , filter_type_(nullptr)
   , current_panel_(nullptr)
 {
-  view_ = builder->get_widget<Gtk::TreeView>("filter_view");
-  //view_->set_model(model_);
-  //view_->append_column(_("Start frame"), model_->columns.start_frame);
-  //view_->append_column(_("Filter"), model_->columns.filter_name);
+  view_ = builder->get_widget<Gtk::ColumnView>("filter_view");
+  auto sel_model = Gtk::SingleSelection::create(model_);
+  view_->set_model(sel_model);
 
   configure_buttons(builder);
 
   filter_type_ = Gtk::Builder::get_widget_derived<FilterType>(builder, "filter_type");
 
-  selection_ = view_->get_selection();
-  selection_->signal_changed().connect(sigc::mem_fun(*this, &FilterList::on_selection_changed));
+  //selection_ = view_->get_selection();
+  //selection_->signal_changed().connect(sigc::mem_fun(*this, &FilterList::on_selection_changed));
 
   filter_type_->signal_type_changed().connect(
     sigc::mem_fun(signal_type_changed_, &type_signal_type_changed::emit));
@@ -83,19 +82,20 @@ Glib::RefPtr<FilterListModel> FilterList::get_model()
 
 void FilterList::select(const Gtk::TreeModel::iterator& iter)
 {
-  selection_->select(iter);
+  //selection_->select(iter);
 }
 
 
 void FilterList::unselect()
 {
-  selection_->unselect_all();
+  //selection_->unselect_all();
 }
 
 
 Gtk::TreeModel::iterator FilterList::get_selected() const
 {
-  return selection_->get_selected();
+  //return selection_->get_selected();
+  return (Gtk::TreeModel::iterator) nullptr;
 }
 
 
@@ -171,6 +171,7 @@ FilterList::type_signal_type_changed FilterList::signal_type_changed()
 
 void FilterList::on_selection_changed()
 {
+  /*
   auto iter = selection_->get_selected();
   if (iter) {
     btn_remove_filter_->set_sensitive(true);
@@ -180,4 +181,5 @@ void FilterList::on_selection_changed()
   } else {
     btn_remove_filter_->set_sensitive(false);
   }
+  */
 }

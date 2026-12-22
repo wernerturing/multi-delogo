@@ -65,8 +65,8 @@ namespace mdl {
 
   private:
     Glib::RefPtr<FilterListModel> model_;
-    Gtk::TreeView* view_;
-    Glib::RefPtr<Gtk::TreeView::Selection> selection_;
+    Gtk::ColumnView* view_;
+    //Glib::RefPtr<Gtk::TreeView::Selection> selection_;
 
     Gtk::Button* btn_remove_filter_;
 
