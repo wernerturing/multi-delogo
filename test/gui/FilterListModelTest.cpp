@@ -198,6 +198,13 @@ BOOST_AUTO_TEST_CASE(test_get_start_frame_of_next_filter_empty_model)
 }
 
 
+BOOST_AUTO_TEST_CASE(test_get_position)
+{
+  BOOST_CHECK_EQUAL(model->get_position(101), 1);
+  BOOST_CHECK_EQUAL(model->get_position(102), -1);
+}
+
+
 BOOST_AUTO_TEST_CASE(test_insert)
 {
   model->insert(151, fg::filter_ptr(new fg::DelogoFilter(10, 20, 30, 40)));

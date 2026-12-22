@@ -66,6 +66,7 @@ namespace mdl {
     Glib::RefPtr<const FilterEntry> get_by_start_frame(int start_frame) const;
     Glib::RefPtr<const FilterEntry> get_for_frame(int frame) const;
     gint get_start_frame_of_next_filter(int current_frame) const;
+    gint get_position(int start_frame) const;
 
     void insert(int start_frame, fg::filter_ptr filter);
     void remove(int start_frame);

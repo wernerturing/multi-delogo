@@ -128,6 +128,12 @@ gint FilterListModel::get_start_frame_of_next_filter(int current_frame) const
 }
 
 
+gint FilterListModel::get_position(int start_frame) const
+{
+  return filter_list_.get_position(start_frame);
+}
+
+
 void FilterListModel::insert(int start_frame, fg::filter_ptr filter)
 {
   if (filter_list_.get_by_start_frame(start_frame)) {
