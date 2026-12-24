@@ -40,6 +40,7 @@ FrameNavigator::FrameNavigator(BaseObjectType* cobject,
   , parent_window_(parent_window)
   , frame_provider_(frame_provider)
   , number_of_frames_(frame_provider->get_number_of_frames())
+  , frame_number_(-1)
   , duration_(frame_provider->get_duration())
   , frame_view_(nullptr)
   , prev_frame_view_(nullptr)
