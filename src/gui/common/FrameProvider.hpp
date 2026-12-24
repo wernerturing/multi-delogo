@@ -21,16 +21,16 @@
 
 #include <string>
 
-#include <glibmm/objectbase.h>
+#include <glibmm/object.h>
 #include <glibmm/refptr.h>
-#include <gdkmm/pixbuf.h>
+#include <cairomm/surface.h>
 
 
 namespace mdl {
   class FrameProvider : public Glib::Object
   {
   public:
-    virtual Glib::RefPtr<Gdk::Pixbuf> get_frame(int frame_number) = 0;
+    virtual void get_frame(int frame_number, const Glib::RefPtr<Cairo::ImageSurface>& surface) = 0;
 
     virtual int get_frame_width() = 0;
     virtual int get_frame_height() = 0;

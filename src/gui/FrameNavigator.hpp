@@ -20,6 +20,7 @@
 #define MDL_FRAME_NAVIGATOR_H
 
 #include <gtkmm.h>
+#include <cairomm/surface.h>
 
 #include "common/FrameProvider.hpp"
 
@@ -66,11 +67,12 @@ namespace mdl {
     int frame_number_;
     long duration_;
 
-    Glib::RefPtr<Gdk::Pixbuf> frame_pixbuf_;
+    Glib::RefPtr<Cairo::ImageSurface> frame_surface_;
+    Glib::RefPtr<Cairo::ImageSurface> prev_frame_surface_;
+    Glib::RefPtr<Cairo::ImageSurface> empty_surface_;
     FrameView* frame_view_;
-    Glib::RefPtr<Gdk::Pixbuf> prev_frame_pixbuf_;
     FrameView* prev_frame_view_;
-    Glib::RefPtr<Gdk::Pixbuf> empty_pixbuf_;
+
     Gtk::Label* lbl_prev_frame_;
 
     NumericEntry* txt_frame_number_;

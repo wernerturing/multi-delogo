@@ -20,6 +20,7 @@
 #define MDL_FRAME_VIEW_H
 
 #include <gtkmm.h>
+#include <cairomm/surface.h>
 
 #include "common/Rectangle.hpp"
 
@@ -37,7 +38,7 @@ namespace mdl {
               bool can_select_rectangle = true);
     ~FrameView();
 
-    void set_image(Glib::RefPtr<Gdk::Pixbuf> pixbuf);
+    void set_image(Glib::RefPtr<Cairo::ImageSurface> surface);
 
     void set_zoom(gdouble level);
 
@@ -58,7 +59,7 @@ namespace mdl {
     Gtk::DrawingArea canvas_;
     Glib::RefPtr<Gtk::GestureClick> gesture_click_;
     Glib::RefPtr<Gtk::EventControllerMotion> controller_motion_;
-    Glib::RefPtr<Gdk::Pixbuf> pixbuf_;
+    Glib::RefPtr<Cairo::ImageSurface> surface_;
     SelectionRect* rect_;
     SelectionRect* temp_rect_;
 

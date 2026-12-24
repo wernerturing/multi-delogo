@@ -21,6 +21,7 @@
 #include <vector>
 
 #include <gtkmm.h>
+#include <cairomm/surface.h>
 
 #include "FrameView.hpp"
 
@@ -100,10 +101,10 @@ Point FrameView::widget_to_image(double x, double y) const
 }
 
 
-void FrameView::set_image(Glib::RefPtr<Gdk::Pixbuf> pixbuf)
+void FrameView::set_image(Glib::RefPtr<Cairo::ImageSurface> surface)
 {
-  if (pixbuf) {
-    pixbuf_ = pixbuf;
+  if (surface) {
+    surface_ = surface;
     canvas_.queue_draw();
   }
 }
@@ -173,8 +174,8 @@ void FrameView::render_canvas(const Cairo::RefPtr<Cairo::Context>& cr, int width
   cr->translate(offset.x, offset.y);
   cr->scale(zoom_, zoom_);
 
-  if (pixbuf_) {
-    Gdk::Cairo::set_source_pixbuf(cr, pixbuf_, 0, 0);
+  if (surface_) {
+    cr->set_source(surface_, 0, 0);
     cr->paint();
   }
 

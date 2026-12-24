@@ -18,8 +18,9 @@
  */
 #include <memory>
 
+#include <glibmm/object.h>
 #include <glibmm/refptr.h>
-#include <gdkmm/pixbuf.h>
+#include <cairomm/surface.h>
 
 #include <opencv2/videoio.hpp>
 #include <opencv2/imgproc.hpp>
@@ -39,25 +40,25 @@ OpenCVFrameProvider::OpenCVFrameProvider(std::unique_ptr<cv::VideoCapture> video
 }
 
 
-Glib::RefPtr<Gdk::Pixbuf> OpenCVFrameProvider::get_frame(int frame_number)
+void OpenCVFrameProvider::get_frame(int frame_number, const Glib::RefPtr<Cairo::ImageSurface>& surface)
 {
   if (frame_number != current_frame_ + 1) {
     video_->set(cv::CAP_PROP_POS_FRAMES, frame_number);
   }
   current_frame_ = frame_number;
 
-  cv::Mat bgr_frame;
-  bool success = video_->read(bgr_frame);
+  bool success = video_->read(frame_);
   if (!success) {
     throw mdl::FrameNotAvailableException(current_frame_);
   }
 
-  cv::cvtColor(bgr_frame, frame_, cv::COLOR_BGR2RGB);
-  return Gdk::Pixbuf::create_from_data(frame_.data,
-                                       Gdk::Colorspace::RGB,
-                                       false, 8,
-                                       frame_.cols, frame_.rows,
-                                       frame_.step)->copy();
+  surface->flush();
+  cv::Mat cairo_buffer_wrapper(frame_.rows, frame_.cols,
+                               CV_8UC4,
+                               surface->get_data(),
+                               surface->get_stride());
+  cv::cvtColor(frame_, cairo_buffer_wrapper, cv::COLOR_BGR2BGRA);
+  surface->mark_dirty();
 }
 
 

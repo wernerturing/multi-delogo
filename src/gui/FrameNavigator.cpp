@@ -20,6 +20,7 @@
 
 #include <gtkmm.h>
 #include <glibmm/i18n.h>
+#include <cairomm/surface.h>
 
 #include "common/Exceptions.hpp"
 #include "common/FrameProvider.hpp"
@@ -54,10 +55,19 @@ FrameNavigator::FrameNavigator(BaseObjectType* cobject,
   , btn_zoom_in_(nullptr)
   , btn_zoom_100_(nullptr)
 {
+  int width = frame_provider_->get_frame_width();
+  int height = frame_provider_->get_frame_height();
+
+  frame_surface_ = Cairo::ImageSurface::create(Cairo::Surface::Format::RGB24,
+                                               width, height);
+  prev_frame_surface_ = Cairo::ImageSurface::create(Cairo::Surface::Format::RGB24,
+                                                    width, height);
+  empty_surface_ = Cairo::ImageSurface::create(Cairo::Surface::Format::RGB24, 1, 1);
+
   frame_view_ = Gtk::Builder::get_widget_derived<FrameView>(builder, "frame_view",
-                                                            frame_provider_->get_frame_width(), frame_provider_->get_frame_height());
+                                                            width, height);
   prev_frame_view_ = Gtk::Builder::get_widget_derived<FrameView>(builder, "prev_frame_view",
-                                                                 frame_provider_->get_frame_width(), frame_provider_->get_frame_height(), false);
+                                                                 width, height, false);
   lbl_prev_frame_ = builder->get_widget<Gtk::Label>("lbl_prev_frame");
 
   Glib::signal_idle().connect([&] {
@@ -67,8 +77,6 @@ FrameNavigator::FrameNavigator(BaseObjectType* cobject,
 
   configure_navigation_bar(builder);
   configure_zoom_bar(builder);
-
-  empty_pixbuf_ = Gdk::Pixbuf::create(Gdk::Colorspace::RGB, false, 8, 1, 1);
 }
 
 
@@ -199,8 +207,8 @@ void FrameNavigator::change_displayed_frame(int new_frame_number)
 
 void FrameNavigator::show_next_frame(int new_frame_number)
 {
-  prev_frame_pixbuf_ = frame_pixbuf_;
-  prev_frame_view_->set_image(frame_pixbuf_);
+  std::swap(frame_surface_, prev_frame_surface_);
+  prev_frame_view_->set_image(prev_frame_surface_);
 
   fetch_and_show_current_frame(new_frame_number);
 }
@@ -208,8 +216,8 @@ void FrameNavigator::show_next_frame(int new_frame_number)
 
 void FrameNavigator::show_previous_frame(int new_frame_number)
 {
-  frame_pixbuf_ = prev_frame_pixbuf_;
-  frame_view_->set_image(prev_frame_pixbuf_);
+  std::swap(frame_surface_, prev_frame_surface_);
+  frame_view_->set_image(frame_surface_);
 
   fetch_and_show_prev_frame(new_frame_number);
 }
@@ -224,18 +232,18 @@ void FrameNavigator::show_frame(int new_frame_number)
 
 void FrameNavigator::fetch_and_show_current_frame(int new_frame_number)
 {
-  frame_pixbuf_ = frame_provider_->get_frame(new_frame_number - 1);
-  frame_view_->set_image(frame_pixbuf_);
+  frame_provider_->get_frame(new_frame_number - 1, frame_surface_);
+  frame_view_->set_image(frame_surface_);
 }
 
 
 void FrameNavigator::fetch_and_show_prev_frame(int new_frame_number)
 {
   if (new_frame_number != 1) {
-    prev_frame_pixbuf_ = frame_provider_->get_frame(new_frame_number - 2);
-    prev_frame_view_->set_image(prev_frame_pixbuf_);
+    frame_provider_->get_frame(new_frame_number - 2, prev_frame_surface_);
+    prev_frame_view_->set_image(prev_frame_surface_);
   } else {
-    prev_frame_view_->set_image(empty_pixbuf_);
+    prev_frame_view_->set_image(empty_surface_);
   }
 }
 

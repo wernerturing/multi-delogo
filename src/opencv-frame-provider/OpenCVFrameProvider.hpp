@@ -22,9 +22,9 @@
 #include <string>
 #include <memory>
 
-#include <glibmm/objectbase.h>
+#include <glibmm/object.h>
 #include <glibmm/refptr.h>
-#include <gdkmm/pixbuf.h>
+#include <cairomm/surface.h>
 
 #include <opencv2/videoio.hpp>
 
@@ -37,7 +37,7 @@ namespace mdl { namespace opencv {
   public:
     OpenCVFrameProvider(std::unique_ptr<cv::VideoCapture> video);
 
-    Glib::RefPtr<Gdk::Pixbuf> get_frame(int frame_number) override;
+    void get_frame(int frame_number, const Glib::RefPtr<Cairo::ImageSurface>& surface) override;
 
     int get_frame_width() override;
     int get_frame_height() override;
