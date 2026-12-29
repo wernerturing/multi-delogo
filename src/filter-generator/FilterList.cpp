@@ -86,6 +86,29 @@ FilterList::const_iterator FilterList::end() const
 }
 
 
+FilterList::const_iterator FilterList::iter_for_frame(int frame) const
+{
+  const_iterator i = begin();
+  while (i != end()) {
+    auto current = i++;
+    int current_start = current->first;
+
+    int next_start;
+    if (i == end()) {
+      next_start = std::numeric_limits<int>::max();
+    } else {
+      next_start = i->first;
+    }
+
+    if (frame >= current_start && frame < next_start) {
+      return current;
+    }
+  }
+
+  return end();
+}
+
+
 FilterList::maybe_type FilterList::get_by_start_frame(int start_frame) const
 {
   auto iter = filters_.find(start_frame);
@@ -128,24 +151,12 @@ int FilterList::get_position(int start_frame) const
 
 FilterList::maybe_type FilterList::get_filter_for_frame(int frame) const
 {
-  const_iterator i = begin();
-  while (i != end()) {
-    auto& current = *i++;
-    int current_start = current.first;
-
-    int next_start;
-    if (i == end()) {
-      next_start = std::numeric_limits<int>::max();
-    } else {
-      next_start = i->first;
-    }
-
-    if (frame >= current_start && frame < next_start) {
-      return std::make_optional(current);
-    }
+  const_iterator i = iter_for_frame(frame);
+  if (i != end()) {
+    return std::make_optional(*i);
+  } else {
+    return std::nullopt;
   }
-
-  return std::nullopt;
 }
 
 

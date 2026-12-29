@@ -170,6 +170,8 @@ void FindLogosWindow::on_find_logos()
   logo_finder_->set_min_logo_height(txt_min_logo_height_->get_value_as_int());
   logo_finder_->set_max_logo_height(txt_max_logo_height_->get_value_as_int());
 
+  signal_started_.emit();
+
   search_in_progress_ = true;
   callback_.start(initial_frame, final_frame);
   worker_thread_ = new std::thread([this] {
@@ -258,6 +260,12 @@ FindLogosWindow::~FindLogosWindow()
     }
     delete worker_thread_;
   }
+}
+
+
+FindLogosWindow::type_signal_started FindLogosWindow::signal_started()
+{
+  return signal_started_;
 }
 
 

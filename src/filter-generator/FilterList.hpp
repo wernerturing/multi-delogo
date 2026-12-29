@@ -54,6 +54,8 @@ namespace fg {
     const_iterator begin() const;
     const_iterator end() const;
 
+    const_iterator iter_for_frame(int frame) const;
+
     maybe_type get_by_start_frame(int start_frame) const;
     maybe_type get_by_position(size_type position) const;
     int get_position(int start_frame) const;

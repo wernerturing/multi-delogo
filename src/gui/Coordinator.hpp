@@ -79,10 +79,10 @@ namespace mdl {
 
     void on_frame_changed(int new_frame);
 
-    void select_row(const FilterListModel::iterator& iter);
+    void select_row(guint position);
     void unselect_rows();
 
-    void change_displayed_filter(const FilterListModel::iterator& iter);
+    void change_displayed_filter(const Glib::RefPtr<const FilterEntry>& entry);
     void update_displayed_panel(fg::FilterType type, FilterPanel* panel);
     void update_displayed_panel_values(int start_frame, fg::filter_ptr filter);
     sigc::connection pending_panel_swap_;

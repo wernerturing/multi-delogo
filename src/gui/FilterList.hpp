@@ -40,16 +40,17 @@ namespace mdl {
 
     Glib::RefPtr<FilterListModel> get_model();
 
-    void select(const Gtk::TreeModel::iterator& iter);
+    void select(guint position);
     void unselect();
-    Gtk::TreeModel::iterator get_selected() const;
-    void scroll_to_row(const Gtk::TreeModel::iterator& iter);
+    Glib::RefPtr<FilterEntry> get_selected() const;
+    void scroll_to_row(guint pos);
 
     void set_filter(fg::FilterType filter_type, Gtk::Widget* panel);
 
     fg::FilterType get_selected_type() const;
 
-    void refresh_list();
+    void disconnect_from_model();
+    void reconnect_to_model();
 
     typedef sigc::signal<void(int)> type_signal_selection_changed;
     type_signal_selection_changed signal_selection_changed();
@@ -64,9 +65,9 @@ namespace mdl {
     type_signal_type_changed signal_type_changed();
 
   private:
+    Gtk::ColumnView* view_;
+    Glib::RefPtr<Gtk::SingleSelection> selection_;
     Glib::RefPtr<FilterListModel> model_;
-    Gtk::TreeView* view_;
-    Glib::RefPtr<Gtk::TreeView::Selection> selection_;
 
     Gtk::Button* btn_remove_filter_;
 
@@ -85,7 +86,7 @@ namespace mdl {
 
     void configure_buttons(const Glib::RefPtr<Gtk::Builder>& builder);
 
-    void on_selection_changed();
+    void on_selection_changed(guint position, guint n_items);
   };
 }
 

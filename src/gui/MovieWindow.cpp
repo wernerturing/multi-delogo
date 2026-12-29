@@ -181,7 +181,8 @@ void MovieWindow::on_find_logos()
                               get_application()->is_verbose());
   window->set_transient_for(*this);
   window->set_modal();
-  window->signal_dismissed().connect(sigc::mem_fun(*filter_list_, &FilterList::refresh_list));
+  window->signal_started().connect(sigc::mem_fun(*filter_list_, &FilterList::disconnect_from_model));
+  window->signal_dismissed().connect(sigc::mem_fun(*filter_list_, &FilterList::reconnect_to_model));
 
   get_application()->register_window(window);
 }

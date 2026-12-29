@@ -119,29 +119,23 @@ void Coordinator::set_frame_navigator(FrameNavigator* frame_navigator)
 
 void Coordinator::on_previous_filter()
 {
-  auto iter = filter_model_->get_for_frame(current_frame_ - 1);
-  if (!iter) {
+  auto entry = filter_model_->get_for_frame(current_frame_ - 1);
+  if (!entry) {
     return;
   }
 
-  frame_navigator_->change_displayed_frame((*iter)[filter_model_->columns.start_frame]);
+  frame_navigator_->change_displayed_frame(entry->start_frame());
 }
 
 
 void Coordinator::on_next_filter()
 {
-  auto iter = filter_model_->get_for_frame(current_frame_);
-  if (iter) {
-    ++iter;
-  } else {
-    iter = filter_model_->children().begin();
-  }
-
-  if (!iter) {
+  gint next_start_frame = filter_model_->get_start_frame_of_next_filter(current_frame_);
+  if (next_start_frame == -1) {
     return;
   }
 
-  frame_navigator_->change_displayed_frame((*iter)[filter_model_->columns.start_frame]);
+  frame_navigator_->change_displayed_frame(next_start_frame);
 }
 
 
@@ -177,27 +171,28 @@ void Coordinator::on_filter_selected(int start_frame)
 
 void Coordinator::on_frame_changed(int new_frame)
 {
-  auto iter = filter_model_->get_for_frame(new_frame);
+  auto entry = filter_model_->get_for_frame(new_frame);
 
-  if (iter && (*iter)[filter_model_->columns.start_frame] == new_frame) {
-    select_row(iter);
+  if (entry && entry->start_frame() == new_frame) {
+    guint pos = filter_model_->get_position(entry->start_frame());
+    select_row(pos);
   } else {
     unselect_rows();
   }
 
-  change_displayed_filter(iter);
+  change_displayed_filter(entry);
 
   current_frame_ = new_frame;
 }
 
 
-void Coordinator::select_row(const FilterListModel::iterator& iter)
+void Coordinator::select_row(guint position)
 {
   on_filter_selected_.block();
-  filter_list_->select(iter);
+  filter_list_->select(position);
   on_filter_selected_.block(false);
 
-  filter_list_->scroll_to_row(iter);
+  filter_list_->scroll_to_row(position);
 }
 
 
@@ -209,14 +204,14 @@ void Coordinator::unselect_rows()
 }
 
 
-void Coordinator::change_displayed_filter(const FilterListModel::iterator& iter)
+void Coordinator::change_displayed_filter(const Glib::RefPtr<const FilterEntry>& entry)
 {
-  if (!iter) {
+  if (!entry) {
     return;
   }
 
-  int start_frame = (*iter)[filter_model_->columns.start_frame];
-  fg::filter_ptr filter = (*iter)[filter_model_->columns.filter];
+  int start_frame = entry->start_frame();
+  fg::filter_ptr filter = entry->filter();
   if (filter == current_filter_) {
     return;
   }
@@ -300,8 +295,8 @@ bool Coordinator::swap_displayed_panel(fg::FilterType type)
 
 bool Coordinator::displaying_filter_start_frame()
 {
-  auto iter = filter_model_->get_by_start_frame(current_frame_);
-  return bool(iter);
+  auto entry = filter_model_->get_by_start_frame(current_frame_);
+  return bool(entry);
 }
 
 
@@ -392,9 +387,9 @@ void Coordinator::on_start_frame_changed(int start_frame)
   }
 
   fg::filter_ptr previous_filter;
-  auto previous_filter_iter = filter_model_->get_by_start_frame(start_frame);
-  if (previous_filter_iter) {
-    previous_filter = (*previous_filter_iter)[filter_model_->columns.filter];
+  auto previous_filter_entry = filter_model_->get_by_start_frame(start_frame);
+  if (previous_filter_entry) {
+    previous_filter = previous_filter_entry->filter();
   }
 
   edit_action_ptr action = edit_action_ptr(new ChangeStartFrameAction(current_filter_start_frame_, start_frame, previous_filter));
@@ -436,8 +431,8 @@ void Coordinator::create_new_filter_panel()
 
 void Coordinator::on_remove_filter()
 {
-  auto iter = filter_list_->get_selected();
-  fg::filter_ptr filter = (*iter)[filter_model_->columns.filter];
+  auto entry = filter_list_->get_selected();
+  auto filter = entry->filter();
 
   edit_action_ptr remove_action = edit_action_ptr(new RemoveFilterAction(current_frame_, filter));
   undo_manager_.execute_action(remove_action);
@@ -446,9 +441,8 @@ void Coordinator::on_remove_filter()
 
 void Coordinator::remove_filter(int start_frame)
 {
-  auto iter = filter_model_->get_by_start_frame(start_frame);
   on_filter_selected_.block();
-  filter_model_->remove(iter);
+  filter_model_->remove(start_frame);
   on_filter_selected_.block(false);
   on_frame_changed(current_frame_);
 }
@@ -463,8 +457,7 @@ void Coordinator::insert_filter(int start_frame, fg::filter_ptr filter)
 
 void Coordinator::update_filter(int start_frame, fg::filter_ptr filter)
 {
-  auto iter = filter_model_->get_by_start_frame(start_frame);
-  (*iter)[filter_model_->columns.filter] = filter;
+  filter_model_->change_filter(start_frame, filter);
 
   bool saved_scroll_to_filter = scroll_filter_;
   scroll_filter_ = false;
@@ -475,10 +468,8 @@ void Coordinator::update_filter(int start_frame, fg::filter_ptr filter)
 
 void Coordinator::change_start_frame(int old_start_frame, int new_start_frame)
 {
-  auto iter = filter_model_->get_by_start_frame(old_start_frame);
-
   on_filter_selected_.block();
-  (*iter)[filter_model_->columns.start_frame] = new_start_frame;
+  filter_model_->change_start_frame(old_start_frame, new_start_frame);
   on_filter_selected_.block(false);
   unselect_rows();
 

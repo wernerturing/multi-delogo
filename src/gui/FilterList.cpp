@@ -33,22 +33,21 @@ FilterList::FilterList(BaseObjectType* cobject,
                        const Glib::RefPtr<Gtk::Builder>& builder,
                        fg::FilterList& filter_list)
   : Gtk::Box(cobject)
-  , model_(FilterListModel::create(filter_list))
   , view_(nullptr)
+  , model_(FilterListModel::create(filter_list))
   , filter_type_(nullptr)
   , current_panel_(nullptr)
 {
-  view_ = builder->get_widget<Gtk::TreeView>("filter_view");
-  view_->set_model(model_);
-  view_->append_column(_("Start frame"), model_->columns.start_frame);
-  view_->append_column(_("Filter"), model_->columns.filter_name);
+  view_ = builder->get_widget<Gtk::ColumnView>("filter_view");
+  selection_ = std::dynamic_pointer_cast<Gtk::SingleSelection>(view_->get_model());
+  selection_->set_model(model_);
+  view_->set_model(selection_);
 
   configure_buttons(builder);
 
   filter_type_ = Gtk::Builder::get_widget_derived<FilterType>(builder, "filter_type");
 
-  selection_ = view_->get_selection();
-  selection_->signal_changed().connect(sigc::mem_fun(*this, &FilterList::on_selection_changed));
+  selection_->signal_selection_changed().connect(sigc::mem_fun(*this, &FilterList::on_selection_changed));
 
   filter_type_->signal_type_changed().connect(
     sigc::mem_fun(signal_type_changed_, &type_signal_type_changed::emit));
@@ -81,27 +80,27 @@ Glib::RefPtr<FilterListModel> FilterList::get_model()
 }
 
 
-void FilterList::select(const Gtk::TreeModel::iterator& iter)
+void FilterList::select(guint position)
 {
-  selection_->select(iter);
+  selection_->set_selected(position);
 }
 
 
 void FilterList::unselect()
 {
-  selection_->unselect_all();
+  selection_->set_selected(GTK_INVALID_LIST_POSITION);
 }
 
 
-Gtk::TreeModel::iterator FilterList::get_selected() const
+Glib::RefPtr<FilterEntry> FilterList::get_selected() const
 {
-  return selection_->get_selected();
+  return std::dynamic_pointer_cast<FilterEntry>(selection_->get_selected_item());
 }
 
 
-void FilterList::scroll_to_row(const Gtk::TreeModel::iterator& iter)
+void FilterList::scroll_to_row(guint pos)
 {
-  view_->scroll_to_row(model_->get_path(iter));
+  view_->scroll_to(pos);
 }
 
 
@@ -124,10 +123,15 @@ fg::FilterType FilterList::get_selected_type() const
 }
 
 
-void FilterList::refresh_list()
+void FilterList::disconnect_from_model()
 {
-  view_->unset_model();
-  view_->set_model(model_);
+  selection_->set_model(nullptr);
+}
+
+
+void FilterList::reconnect_to_model()
+{
+  selection_->set_model(model_);
 }
 
 
@@ -167,13 +171,12 @@ FilterList::type_signal_type_changed FilterList::signal_type_changed()
 }
 
 
-void FilterList::on_selection_changed()
+void FilterList::on_selection_changed(guint position, guint n_items)
 {
-  auto iter = selection_->get_selected();
-  if (iter) {
+  auto entry = get_selected();
+  if (entry) {
     btn_remove_filter_->set_sensitive(true);
-    auto row = *iter;
-    signal_selection_changed_.emit(row[model_->columns.start_frame]);
+    signal_selection_changed_.emit(entry->start_frame());
   } else {
     btn_remove_filter_->set_sensitive(false);
   }
