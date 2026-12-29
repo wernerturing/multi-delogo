@@ -148,15 +148,19 @@ void EncodeWindow::configure_widgets(const Glib::RefPtr<Gtk::Builder>& builder)
 
 void EncodeWindow::on_select_file()
 {
-  Gtk::FileChooserDialog dlg(*this, _("Select output file"), Gtk::FileChooser::Action::SAVE);
-  dlg.add_button(_("_Cancel"), Gtk::ResponseType::CANCEL);
-  dlg.add_button(_("_Save"), Gtk::ResponseType::OK);
+  auto dlg = Gtk::FileDialog::create();
+  dlg->set_title(_("Select output file"));
   auto folder = Gio::File::create_for_path(Glib::path_get_dirname(filter_data_->movie_file()));
-  dlg.set_current_folder(folder);
+  dlg->set_initial_folder(folder);
 
-  if (run_dialog_sync(dlg) == Gtk::ResponseType::OK) {
-    txt_file_->set_text(dlg.get_file()->get_path());
-  }
+  dlg->save(*this, [&, dlg](const Glib::RefPtr<Gio::AsyncResult>& result) {
+    try {
+      auto file = dlg->save_finish(result);
+      txt_file_->set_text(file->get_path());
+    } catch (const Gtk::DialogError& err) {
+      // No file selected
+    }
+  });
 }
 
 
