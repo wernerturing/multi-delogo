@@ -29,8 +29,6 @@
 
 
 namespace mdl {
-  typedef std::optional<Glib::RefPtr<Gio::File>> maybe_file;
-
   class MultiDelogoApp : public Gtk::Application
   {
   protected:
@@ -67,6 +65,8 @@ namespace mdl {
 
     void on_activate();
 
+    using FileOpenCallback = std::function<void(const Glib::RefPtr<Gio::AsyncResult>& result, const Glib::RefPtr<Gtk::FileDialog>& dialog)>;
+
     void on_open(const Gio::Application::type_vec_files& files,
                  const Glib::ustring& hint);
     void open_file(const Glib::RefPtr<Gio::File>& gfile);
@@ -80,10 +80,13 @@ namespace mdl {
     void on_new_project();
     void on_open_project();
 
-    maybe_file select_movie_file();
-    maybe_file select_project_file();
-    maybe_file select_file_for_open(const std::string& title,
-                                    const Glib::RefPtr<Gtk::FileFilter>& filter);
+    void select_movie_file(FileOpenCallback callback);
+    void select_project_file(FileOpenCallback callback);
+    void select_file_for_open(const std::string& title,
+                              const Glib::RefPtr<Gtk::FileFilter>& filter,
+                              FileOpenCallback callback);
+    void open_file_callback(const Glib::RefPtr<Gio::AsyncResult>& result,
+                            const Glib::RefPtr<Gtk::FileDialog>& dialog);
 
     void error_dialog(const Glib::ustring& message, Gtk::MessageType type=Gtk::MessageType::ERROR);
   };

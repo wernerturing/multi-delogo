@@ -203,13 +203,24 @@ bool MultiDelogoApp::select_new_movie_file_if_necessary(fg::FilterData& filter_d
   auto msg = Glib::ustring::compose(_("Movie file %1 in project could not be opened. Please select the movie file."), filter_data.movie_file());
   error_dialog(msg, Gtk::MessageType::WARNING);
 
-  maybe_file new_file = select_movie_file();
-  if (!new_file) {
-    return false;
+  bool dialog_finished = false;
+  bool file_selected = false;
+  select_movie_file([&](const Glib::RefPtr<Gio::AsyncResult>& result,
+                        const Glib::RefPtr<Gtk::FileDialog>& dialog) {
+    try {
+      auto file = dialog->open_finish(result);
+      filter_data.set_movie_file(file->get_path());
+      file_selected = true;
+    } catch (const Gtk::DialogError& err) {
+      file_selected = false;
+    }
+    dialog_finished = true;
+  });
+  while (!dialog_finished) {
+    Glib::MainContext::get_default()->iteration(true);
   }
 
-  filter_data.set_movie_file((*new_file)->get_path());
-  return true;
+  return file_selected;
 }
 
 
@@ -243,23 +254,17 @@ void MultiDelogoApp::save_project(const std::string& project_file,
 
 void MultiDelogoApp::on_new_project()
 {
-  maybe_file file = select_movie_file();
-  if (file) {
-    open_file(*file);
-  }
+  select_movie_file(sigc::mem_fun(*this, &MultiDelogoApp::open_file_callback));
 }
 
 
 void MultiDelogoApp::on_open_project()
 {
-  maybe_file file = select_project_file();
-  if (file) {
-    open_file(*file);
-  }
+  select_project_file(sigc::mem_fun(*this, &MultiDelogoApp::open_file_callback));
 }
 
 
-maybe_file MultiDelogoApp::select_movie_file()
+void MultiDelogoApp::select_movie_file(FileOpenCallback callback)
 {
   auto filter_movies = Gtk::FileFilter::create();
   filter_movies->set_name(_("Movies"));
@@ -274,43 +279,54 @@ maybe_file MultiDelogoApp::select_movie_file()
   filter_movies->add_pattern("*.wmv");
 #endif
 
-  return select_file_for_open(_("Select video file"), filter_movies);
+  select_file_for_open(_("Select video file"), filter_movies, callback);
 }
 
 
-maybe_file MultiDelogoApp::select_project_file()
+void MultiDelogoApp::select_project_file(FileOpenCallback callback)
 {
   auto filter_mdl = Gtk::FileFilter::create();
   filter_mdl->set_name(_("Project files"));
   filter_mdl->add_pattern(Glib::ustring::compose("*.%1", EXTENSION_));
 
-  return select_file_for_open(_("Open project"), filter_mdl);
+  return select_file_for_open(_("Open project"), filter_mdl, callback);
 }
 
 
-maybe_file MultiDelogoApp::select_file_for_open(const std::string& title,
-                                                const Glib::RefPtr<Gtk::FileFilter>& filter)
+void MultiDelogoApp::select_file_for_open(const std::string& title,
+                                          const Glib::RefPtr<Gtk::FileFilter>& filter,
+                                          FileOpenCallback callback)
 {
-  Gtk::FileChooserDialog dlg(title);
-  if (initial_window_) {
-    dlg.set_transient_for(*initial_window_);
-  }
-  dlg.add_button(_("_Cancel"), Gtk::ResponseType::CANCEL);
-  dlg.add_button(_("_Open"), Gtk::ResponseType::OK);
+  auto dlg = Gtk::FileDialog::create();
+  dlg->set_title(title);
 
   auto filter_all = Gtk::FileFilter::create();
   filter_all->set_name(_("All files"));
   filter_all->add_pattern("*");
 
-  dlg.add_filter(filter);
-  dlg.add_filter(filter_all);
+  auto filters = Gio::ListStore<Gtk::FileFilter>::create();
+  filters->append(filter);
+  filters->append(filter_all);
+  dlg->set_filters(filters);
 
-  int response = run_dialog_sync(dlg);
+  auto bound_callback = sigc::bind(callback, dlg);
 
-  if (response == Gtk::ResponseType::OK) {
-    return std::make_optional(dlg.get_file());
+  if (initial_window_) {
+    dlg->open(*initial_window_, bound_callback);
   } else {
-    return std::nullopt;
+    dlg->open(bound_callback);
+  }
+}
+
+
+void MultiDelogoApp::open_file_callback(const Glib::RefPtr<Gio::AsyncResult>& result,
+                                        const Glib::RefPtr<Gtk::FileDialog>& dialog)
+{
+  try {
+    auto file = dialog->open_finish(result);
+    open_file(file);
+  } catch (const Gtk::DialogError& err) {
+    // No file selected
   }
 }
 
