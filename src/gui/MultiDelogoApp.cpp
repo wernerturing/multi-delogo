@@ -345,12 +345,23 @@ void MultiDelogoApp::open_file_callback(const Glib::RefPtr<Gio::AsyncResult>& re
 }
 
 
-void MultiDelogoApp::error_dialog(const Glib::ustring& message, Gtk::MessageType type)
+void MultiDelogoApp::error_dialog(const Glib::ustring& message)
 {
   if (initial_window_) {
-    message_dialog(*initial_window_, message, type);
+    message_dialog(*initial_window_, message);
   } else {
-    message_dialog(message, type);
+    // Special case when there is no window (errors from the
+    // command line, for example). It is necessary to wait for
+    // the dialog.
+    bool dialog_finished = false;
+    auto dlg = Gtk::AlertDialog::create(message);
+    dlg->choose([&](const Glib::RefPtr<Gio::AsyncResult>& result) {
+      dlg->choose_finish(result);
+      dialog_finished = true;
+    });
+    while (!dialog_finished) {
+      Glib::MainContext::get_default()->iteration(true);
+    }
   }
 }
 

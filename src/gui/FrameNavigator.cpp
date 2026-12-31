@@ -200,7 +200,7 @@ void FrameNavigator::change_displayed_frame(int new_frame_number)
     lbl_time_pos_->set_label(format_time_based_on_total(time_pos, duration_));
   } catch (const FrameNotAvailableException& e) {
     txt_frame_number_->set_value(frame_number_);
-    message_dialog(parent_window_, _("Could not get frame"), Gtk::MessageType::ERROR);
+    message_dialog(parent_window_, _("Could not get frame"));
   }
 }
 

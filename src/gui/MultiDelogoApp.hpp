@@ -88,7 +88,7 @@ namespace mdl {
     void open_file_callback(const Glib::RefPtr<Gio::AsyncResult>& result,
                             const Glib::RefPtr<Gtk::FileDialog>& dialog);
 
-    void error_dialog(const Glib::ustring& message, Gtk::MessageType type=Gtk::MessageType::ERROR);
+    void error_dialog(const Glib::ustring& message);
   };
 }
 

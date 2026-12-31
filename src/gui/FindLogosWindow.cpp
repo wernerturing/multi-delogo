@@ -149,8 +149,7 @@ void FindLogosWindow::on_find_logos()
   int max_frame_interval = txt_max_frame_interval_->get_value_as_int();
   if (max_frame_interval < min_frame_interval) {
     message_dialog(*this,
-                   _("Invalid logo duration: maximum duration must be greater than or than the minimum duration"),
-                   Gtk::MessageType::ERROR);
+                   _("Invalid logo duration: maximum duration must be greater than or than the minimum duration"));
     return;
   }
 

@@ -218,12 +218,11 @@ void EncodeWindow::on_encode()
     btn_log_->set_visible(false);
   } catch (ScriptGenerationException& e) {
     message_dialog(*this,
-                   Glib::ustring::compose(_("Error generating filter script for FFmpeg: %1"), e.what()),
-                   Gtk::MessageType::ERROR);
+                   Glib::ustring::compose(_("Error generating filter script for FFmpeg: %1"), e.what()));
   } catch (FFmpegStartException& e) {
     auto msg = Glib::ustring::compose(_("Could not execute FFmpeg: %1"),
                                       e.what());
-    message_dialog(*this, msg, Gtk::MessageType::ERROR);
+    message_dialog(*this, msg);
   }
 }
 
@@ -241,11 +240,11 @@ void EncodeWindow::on_generate_script()
   try {
     ffmpeg_.generate_script(file);
 
-    message_dialog(*this, _("Filter script generated"), Gtk::MessageType::INFO);
+    message_dialog(*this, _("Filter script generated"));
   } catch (ScriptGenerationException& e) {
     auto msg = Glib::ustring::compose(_("Could not open file %1: %2"),
                                       file, e.what());
-    message_dialog(*this, msg, Gtk::MessageType::ERROR);
+    message_dialog(*this, msg);
     return;
   }
 }
@@ -272,7 +271,7 @@ void EncodeWindow::on_show_cmd_line()
 bool EncodeWindow::check_file(const std::string& file)
 {
   if (file.empty()) {
-    message_dialog(*this, _("Please select the output file"), Gtk::MessageType::ERROR);
+    message_dialog(*this, _("Please select the output file"));
     return false;
   }
 
