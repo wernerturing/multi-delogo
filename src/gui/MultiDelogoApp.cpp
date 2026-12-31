@@ -200,10 +200,24 @@ bool MultiDelogoApp::select_new_movie_file_if_necessary(fg::FilterData& filter_d
     return true;
   }
 
-  auto msg = Glib::ustring::compose(_("Movie file %1 in project could not be opened. Please select the movie file."), filter_data.movie_file());
-  error_dialog(msg, Gtk::MessageType::WARNING);
-
   bool dialog_finished = false;
+
+  auto msg = Glib::ustring::compose(_("Movie file %1 in project could not be opened. Please select the movie file."), filter_data.movie_file());
+  auto alert = Gtk::AlertDialog::create(msg);
+  auto wait_dialog = [&](const Glib::RefPtr<Gio::AsyncResult>& result) {
+    alert->choose_finish(result);
+    dialog_finished = true;
+  };
+  if (initial_window_) {
+    alert->choose(*initial_window_, wait_dialog);
+  } else {
+    alert->choose(wait_dialog);
+  }
+  while (!dialog_finished) {
+    Glib::MainContext::get_default()->iteration(true);
+  }
+
+  dialog_finished = false;
   bool file_selected = false;
   select_movie_file([&](const Glib::RefPtr<Gio::AsyncResult>& result,
                         const Glib::RefPtr<Gtk::FileDialog>& dialog) {
