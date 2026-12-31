@@ -26,7 +26,15 @@
 
 
 namespace mdl {
-  static bool confirmation_dialog(Gtk::MessageDialog&& dlg, const Glib::ustring& txt_destructive, const Glib::ustring& txt_safe);
+  static bool confirmation_dialog(Gtk::Window* parent,
+                                  const Glib::ustring& msg,
+                                  const Glib::ustring& txt_destructive,
+                                  const Glib::ustring& txt_safe);
+  static void confirmation_dialog_callback(const Glib::RefPtr<Gio::AsyncResult>& asyncresult,
+                                           const Glib::RefPtr<Gtk::AlertDialog>& dialog,
+                                           bool& result,
+                                           bool& dialog_finished);
+  static void wait_dialog(bool& dialog_finished);
 }
 
 
@@ -82,8 +90,7 @@ bool mdl::confirmation_dialog(const Glib::ustring& msg,
                               const Glib::ustring& txt_destructive,
                               const Glib::ustring& txt_safe)
 {
-  Gtk::MessageDialog dlg(msg, false, Gtk::MessageType::QUESTION, Gtk::ButtonsType::NONE);
-  return confirmation_dialog(std::move(dlg), txt_destructive, txt_safe);
+  return confirmation_dialog(nullptr, msg, txt_destructive, txt_safe);
 }
 
 
@@ -92,17 +99,51 @@ bool mdl::confirmation_dialog(Gtk::Window& parent,
                               const Glib::ustring& txt_destructive,
                               const Glib::ustring& txt_safe)
 {
-  Gtk::MessageDialog dlg(parent, msg, false, Gtk::MessageType::QUESTION, Gtk::ButtonsType::NONE);
-  return confirmation_dialog(std::move(dlg), txt_destructive, txt_safe);
+  return confirmation_dialog(&parent, msg, txt_destructive, txt_safe);
 }
 
 
-bool mdl::confirmation_dialog(Gtk::MessageDialog&& dlg, const Glib::ustring& txt_destructive, const Glib::ustring& txt_safe)
+bool mdl::confirmation_dialog(Gtk::Window* parent,
+                              const Glib::ustring& msg,
+                              const Glib::ustring& txt_destructive,
+                              const Glib::ustring& txt_safe)
 {
-  dlg.add_button(txt_destructive, Gtk::ResponseType::YES);
-  dlg.add_button(txt_safe, Gtk::ResponseType::NO);
-  dlg.set_default_response(Gtk::ResponseType::NO);
-  return run_dialog_sync(dlg) == Gtk::ResponseType::YES;
+  auto dialog = Gtk::AlertDialog::create(msg);
+  dialog->set_buttons({txt_destructive, txt_safe});
+  dialog->set_cancel_button(1);
+  dialog->set_default_button(1);
+
+  bool result;
+  bool dialog_finished = false;
+  auto callback = [&](const Glib::RefPtr<Gio::AsyncResult>& asyncresult) {
+    confirmation_dialog_callback(asyncresult, dialog, result, dialog_finished);
+  };
+  if (parent) {
+    dialog->choose(*parent, callback);
+  } else {
+    dialog->choose(callback);
+  }
+  wait_dialog(dialog_finished);
+  return result;
+}
+
+
+void mdl::confirmation_dialog_callback(const Glib::RefPtr<Gio::AsyncResult>& asyncresult,
+                                       const Glib::RefPtr<Gtk::AlertDialog>& dialog,
+                                       bool& result,
+                                       bool& dialog_finished)
+{
+  gint button = dialog->choose_finish(asyncresult);
+  result = button == 0;
+  dialog_finished = true;
+}
+
+
+void mdl::wait_dialog(bool& dialog_finished)
+{
+  while (!dialog_finished) {
+    Glib::MainContext::get_default()->iteration(true);
+  }
 }
 
 
