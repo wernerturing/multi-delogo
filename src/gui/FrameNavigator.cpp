@@ -340,7 +340,7 @@ void FrameNavigator::on_zoom_100()
 void FrameNavigator::on_zoom_fit()
 {
   set_zoom(get_zoom_to_fit_ratio(frame_provider_->get_frame_width(), frame_provider_->get_frame_height(),
-                                  frame_view_->get_allocated_width(), frame_view_->get_allocated_height()));
+                                  frame_view_->get_width(), frame_view_->get_height()));
 }
 
 
