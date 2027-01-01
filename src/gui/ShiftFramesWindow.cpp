@@ -39,7 +39,7 @@ ShiftFramesWindow::ShiftFramesWindow(BaseObjectType* cobject,
                                      const Glib::RefPtr<Gtk::Builder>& builder,
                                      const Glib::RefPtr<FilterListModel>& filter_model,
                                      int total_frames, int start_frame)
-  : Gtk::Dialog(cobject)
+  : MultiDelogoAppWindow(cobject)
   , filter_model_(filter_model)
   , txt_initial_frame_(nullptr)
   , txt_final_frame_(nullptr)
@@ -57,6 +57,12 @@ ShiftFramesWindow::ShiftFramesWindow(BaseObjectType* cobject,
   txt_amount_->set_range(-1000, 1000);
   txt_amount_->set_increments(1, 10);
   txt_amount_->set_value(1);
+
+  Gtk::Button* btn_close = builder->get_widget<Gtk::Button>("btn_close");
+  btn_close->signal_clicked().connect(sigc::mem_fun(*this, &Gtk::Window::close));
+
+  Gtk::Button* btn_shift = builder->get_widget<Gtk::Button>("btn_shift");
+  btn_shift->signal_clicked().connect(sigc::mem_fun(signal_shift_, &type_signal_shift::emit));
 }
 
 
@@ -82,4 +88,10 @@ int ShiftFramesWindow::get_final_frame() const
 int ShiftFramesWindow::get_amount() const
 {
   return txt_amount_->get_value_as_int();
+}
+
+
+ShiftFramesWindow::type_signal_shift ShiftFramesWindow::signal_shift()
+{
+  return signal_shift_;
 }

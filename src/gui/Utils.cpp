@@ -44,41 +44,6 @@ bool mdl::file_exists(const std::string& file)
 }
 
 
-int mdl::run_dialog_sync(Gtk::Dialog& dlg)
-{
-  bool was_modal = dlg.get_modal();
-  if (!was_modal) {
-    dlg.set_modal(true);
-  }
-
-  if (!dlg.get_visible()) {
-    dlg.set_visible();
-  }
-
-  int response_id = Gtk::ResponseType::NONE;
-  bool responded = false;
-  sigc::connection sig_response = dlg.signal_response().connect(
-    [&response_id, &responded](int id) {
-      response_id = id;
-      responded = true;
-    });
-
-  Glib::RefPtr<Glib::MainContext> context = Glib::MainContext::get_default();
-  while (!responded) {
-    context->iteration(true);
-  }
-
-  sig_response.disconnect();
-
-  if (!was_modal) {
-    dlg.set_modal(false);
-  }
-  dlg.close();
-
-  return response_id;
-}
-
-
 void mdl::message_dialog(Gtk::Window& parent, const Glib::ustring& msg)
 {
   auto dlg = Gtk::AlertDialog::create(msg);

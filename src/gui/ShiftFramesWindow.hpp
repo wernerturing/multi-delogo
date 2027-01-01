@@ -22,10 +22,11 @@
 #include <gtkmm.h>
 
 #include "FilterListModel.hpp"
+#include "MultiDelogoAppWindow.hpp"
 
 
 namespace mdl {
-  class ShiftFramesWindow : public Gtk::Dialog
+  class ShiftFramesWindow : public MultiDelogoAppWindow
   {
   public:
     static ShiftFramesWindow* create(const Glib::RefPtr<FilterListModel>& filter_model,
@@ -40,6 +41,9 @@ namespace mdl {
     int get_final_frame() const;
     int get_amount() const;
 
+    using type_signal_shift = sigc::signal<void()>;
+    type_signal_shift signal_shift();
+
   private:
     Glib::RefPtr<FilterListModel> filter_model_;
 
@@ -48,6 +52,8 @@ namespace mdl {
     Gtk::SpinButton* txt_amount_;
 
     void configure_spin(Gtk::SpinButton& spin, int max);
+
+    type_signal_shift signal_shift_;
   };
 }
 

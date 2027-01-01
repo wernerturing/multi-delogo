@@ -24,6 +24,8 @@
 #include "filter-generator/FilterFactory.hpp"
 #include "filter-generator/Filters.hpp"
 
+#include "MultiDelogoApp.hpp"
+#include "MultiDelogoAppWindow.hpp"
 #include "Coordinator.hpp"
 #include "FilterList.hpp"
 #include "FrameNavigator.hpp"
@@ -36,7 +38,7 @@
 using namespace mdl;
 
 
-Coordinator::Coordinator(Gtk::Window& parent_window,
+Coordinator::Coordinator(MultiDelogoAppWindow& parent_window,
                          int number_of_frames, int frame_width, int frame_height)
   : undo_manager_(*this)
   , parent_window_(parent_window)
@@ -483,16 +485,18 @@ void Coordinator::on_shift()
 {
   ShiftFramesWindow* window = ShiftFramesWindow::create(filter_model_, number_of_frames_, current_frame_);
   window->set_transient_for(parent_window_);
+  window->set_modal();
 
-  if (run_dialog_sync(*window) == GTK_RESPONSE_ACCEPT) {
+  window->signal_shift().connect([&, window] {
     int start = window->get_initial_frame();
     int end = window->get_final_frame();
     int amount = window->get_amount();
     edit_action_ptr shift_action = edit_action_ptr(new ShiftAction(start, end, amount));
     undo_manager_.execute_action(shift_action);
-  }
+    window->close();
+  });
 
-  delete window;
+  parent_window_.get_application()->register_window(window);
 }
 
 

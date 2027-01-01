@@ -23,6 +23,7 @@
 
 #include <gtkmm.h>
 
+#include "MultiDelogoAppWindow.hpp"
 #include "FilterListModel.hpp"
 #include "FilterList.hpp"
 #include "FrameNavigator.hpp"
@@ -35,7 +36,7 @@ namespace mdl {
   class Coordinator
   {
   public:
-    Coordinator(Gtk::Window& parent_window,
+    Coordinator(MultiDelogoAppWindow& parent_window,
                 int number_of_frames, int frame_width, int frame_height);
     ~Coordinator();
 
@@ -56,7 +57,7 @@ namespace mdl {
   private:
     UndoManager undo_manager_;
 
-    Gtk::Window& parent_window_;
+    MultiDelogoAppWindow& parent_window_;
 
     FilterList* filter_list_;
     Glib::RefPtr<FilterListModel> filter_model_;

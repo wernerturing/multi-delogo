@@ -27,8 +27,6 @@
 namespace mdl {
   bool file_exists(const std::string& file);
 
-  int run_dialog_sync(Gtk::Dialog& dlg);
-
   void message_dialog(Gtk::Window& parent, const Glib::ustring& msg);
 
   bool confirmation_dialog(const Glib::ustring& msg,

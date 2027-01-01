@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<!-- Created with Cambalache 1.0.3 -->
+<!-- Created with Cambalache 1.2.0 -->
 <!--
 Copyright (C) 2018-2026 Werner Turing <werner.turing@protonmail.com>
 
@@ -23,39 +23,17 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
   <!-- interface-copyright 2018-2026 Werner Turing <werner.turing@protonmail.com> -->
   <!-- interface-license-id gpl_3_0 -->
   <requires lib="gtk" version="4.0"/>
-  <object class="GtkDialog" id="shift_frames_window">
-    <property name="modal">1</property>
+  <object class="GtkApplicationWindow" id="shift_frames_window">
     <property name="title" translatable="yes">Shift starting frames</property>
-    <child internal-child="action_area">
-      <object class="GtkBox">
+    <child>
+      <object class="GtkBox" id="box_main">
         <property name="margin-bottom">8</property>
         <property name="margin-end">8</property>
         <property name="margin-start">8</property>
-        <child>
-          <object class="GtkButton" id="btn_shift">
-            <property name="focusable">1</property>
-            <property name="label" translatable="yes">S_hift</property>
-            <property name="receives-default">1</property>
-            <property name="use-underline">1</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="btn_close">
-            <property name="focusable">1</property>
-            <property name="label" translatable="yes">_Close</property>
-            <property name="receives-default">1</property>
-            <property name="use-underline">1</property>
-          </object>
-        </child>
-      </object>
-    </child>
-    <child internal-child="content_area">
-      <object class="GtkBox">
-        <property name="margin-end">8</property>
-        <property name="margin-start">8</property>
         <property name="margin-top">8</property>
+        <property name="name">box_main</property>
         <property name="orientation">vertical</property>
-        <property name="spacing">2</property>
+        <property name="spacing">24</property>
         <child>
           <object class="GtkGrid" id="grid_parameters">
             <property name="column-spacing">8</property>
@@ -133,11 +111,31 @@ along with multi-delogo.  If not, see <http://www.gnu.org/licenses/>.
             </child>
           </object>
         </child>
+        <child>
+          <object class="GtkBox" id="box_buttons">
+            <property name="halign">end</property>
+            <property name="spacing">8</property>
+            <property name="valign">end</property>
+            <property name="vexpand">1</property>
+            <child>
+              <object class="GtkButton" id="btn_shift">
+                <property name="focusable">1</property>
+                <property name="label" translatable="yes">S_hift</property>
+                <property name="receives-default">1</property>
+                <property name="use-underline">1</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="btn_close">
+                <property name="focusable">1</property>
+                <property name="label" translatable="yes">_Close</property>
+                <property name="receives-default">1</property>
+                <property name="use-underline">1</property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
-    <action-widgets>
-      <action-widget response="-3">btn_shift</action-widget>
-      <action-widget response="-6">btn_close</action-widget>
-    </action-widgets>
   </object>
 </interface>
