@@ -30,11 +30,6 @@ namespace mdl {
                                   const Glib::ustring& msg,
                                   const Glib::ustring& txt_destructive,
                                   const Glib::ustring& txt_safe);
-  static void confirmation_dialog_callback(const Glib::RefPtr<Gio::AsyncResult>& asyncresult,
-                                           const Glib::RefPtr<Gtk::AlertDialog>& dialog,
-                                           bool& result,
-                                           bool& dialog_finished);
-  static void wait_dialog(bool& dialog_finished);
 }
 
 
@@ -48,6 +43,13 @@ void mdl::message_dialog(Gtk::Window& parent, const Glib::ustring& msg)
 {
   auto dlg = Gtk::AlertDialog::create(msg);
   dlg->show(parent);
+}
+
+
+void mdl::message_dialog_sync(const Glib::ustring& msg)
+{
+  auto dlg = Gtk::AlertDialog::create(msg);
+  run_alert_dialog_sync(nullptr, dlg);
 }
 
 
@@ -78,10 +80,19 @@ bool mdl::confirmation_dialog(Gtk::Window* parent,
   dialog->set_cancel_button(1);
   dialog->set_default_button(1);
 
-  bool result;
+  gint button = run_alert_dialog_sync(parent, dialog);
+  return button == 0;
+}
+
+
+gint mdl::run_alert_dialog_sync(Gtk::Window* parent,
+                                const Glib::RefPtr<Gtk::AlertDialog>& dialog)
+{
+  gint button;
   bool dialog_finished = false;
   auto callback = [&](const Glib::RefPtr<Gio::AsyncResult>& asyncresult) {
-    confirmation_dialog_callback(asyncresult, dialog, result, dialog_finished);
+    button = dialog->choose_finish(asyncresult);
+    dialog_finished = true;
   };
   if (parent) {
     dialog->choose(*parent, callback);
@@ -89,18 +100,7 @@ bool mdl::confirmation_dialog(Gtk::Window* parent,
     dialog->choose(callback);
   }
   wait_dialog(dialog_finished);
-  return result;
-}
-
-
-void mdl::confirmation_dialog_callback(const Glib::RefPtr<Gio::AsyncResult>& asyncresult,
-                                       const Glib::RefPtr<Gtk::AlertDialog>& dialog,
-                                       bool& result,
-                                       bool& dialog_finished)
-{
-  gint button = dialog->choose_finish(asyncresult);
-  result = button == 0;
-  dialog_finished = true;
+  return button;
 }
 
 

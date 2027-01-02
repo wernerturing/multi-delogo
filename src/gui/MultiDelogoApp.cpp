@@ -200,24 +200,11 @@ bool MultiDelogoApp::select_new_movie_file_if_necessary(fg::FilterData& filter_d
     return true;
   }
 
-  bool dialog_finished = false;
-
   auto msg = Glib::ustring::compose(_("Movie file %1 in project could not be opened. Please select the movie file."), filter_data.movie_file());
   auto alert = Gtk::AlertDialog::create(msg);
-  auto wait_dialog = [&](const Glib::RefPtr<Gio::AsyncResult>& result) {
-    alert->choose_finish(result);
-    dialog_finished = true;
-  };
-  if (initial_window_) {
-    alert->choose(*initial_window_, wait_dialog);
-  } else {
-    alert->choose(wait_dialog);
-  }
-  while (!dialog_finished) {
-    Glib::MainContext::get_default()->iteration(true);
-  }
+  run_alert_dialog_sync(initial_window_, alert);
 
-  dialog_finished = false;
+  bool dialog_finished = false;
   bool file_selected = false;
   select_movie_file([&](const Glib::RefPtr<Gio::AsyncResult>& result,
                         const Glib::RefPtr<Gtk::FileDialog>& dialog) {
@@ -230,9 +217,7 @@ bool MultiDelogoApp::select_new_movie_file_if_necessary(fg::FilterData& filter_d
     }
     dialog_finished = true;
   });
-  while (!dialog_finished) {
-    Glib::MainContext::get_default()->iteration(true);
-  }
+  wait_dialog(dialog_finished);
 
   return file_selected;
 }
@@ -353,15 +338,7 @@ void MultiDelogoApp::error_dialog(const Glib::ustring& message)
     // Special case when there is no window (errors from the
     // command line, for example). It is necessary to wait for
     // the dialog.
-    bool dialog_finished = false;
-    auto dlg = Gtk::AlertDialog::create(message);
-    dlg->choose([&](const Glib::RefPtr<Gio::AsyncResult>& result) {
-      dlg->choose_finish(result);
-      dialog_finished = true;
-    });
-    while (!dialog_finished) {
-      Glib::MainContext::get_default()->iteration(true);
-    }
+    message_dialog_sync(message);
   }
 }
 

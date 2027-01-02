@@ -28,6 +28,7 @@ namespace mdl {
   bool file_exists(const std::string& file);
 
   void message_dialog(Gtk::Window& parent, const Glib::ustring& msg);
+  void message_dialog_sync(const Glib::ustring& msg);
 
   bool confirmation_dialog(const Glib::ustring& msg,
                            const Glib::ustring& txt_destructive,
@@ -36,6 +37,10 @@ namespace mdl {
                            const Glib::ustring& msg,
                            const Glib::ustring& txt_destructive,
                            const Glib::ustring& txt_safe);
+
+  gint run_alert_dialog_sync(Gtk::Window* parent,
+                             const Glib::RefPtr<Gtk::AlertDialog>& dialog);
+  void wait_dialog(bool& dialog_finished);
 
   std::string format_time(long ms);
   std::string format_time_with_hour(long ms);
